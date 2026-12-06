@@ -91,8 +91,8 @@ const translations = {
                     description: "AstroIndexer's own plate solver detects the star field, computes the WCS solution, and stores native SIP distortion coefficients per frame — no external ASTAP or astrometry.net to install. 18.6% faster median solve time than ASTAP."
                 },
                 stacking: {
-                    title: "One-Click Stacking",
-                    description: "QA scores sort every sub into Excellent, Good, Acceptable and Reject buckets, then AstroIndexer hands the keepers to a stacker: one-click PixInsight AutoIntegrate or automatic Siril stacking, with ready-made OSC, broadband and narrowband sequences."
+                    title: "Stacking & Processing",
+                    description: "Choose frames using quality scores and filter coverage. Stack and process in AstroIndexer or hand the selection to PixInsight AutoIntegrate."
                 },
                 detector: {
                     title: "Object Detector",
@@ -143,12 +143,12 @@ const translations = {
                 ]
             },
             stacking: {
-                title: "One-Click Stacking, for Siril and PixInsight",
-                description: "AstroIndexer reads your QA scores, sorts every sub into Excellent, Good, Acceptable and Reject buckets, and balances your filters for you. Then it hands the keepers straight to a stacker — no manual set-up, no juggling scripts.",
+                title: "Stack and Process in AstroIndexer",
+                description: "Use measured frame quality and filter coverage to choose what goes into your stack. Review the inputs, then stack and process in AstroIndexer or send the selected frames to PixInsight AutoIntegrate.",
                 points: [
                     "QA-driven frame selection into Excellent / Good / Acceptable / Reject buckets, filter-balanced",
                     "Automatic PixInsight stacking via AutoIntegrate, with RC Astro tool detection (BlurX / StarX / NoiseX)",
-                    "Automatic Siril stacking via AstroIndexer's own workflow scripts",
+                    "Built-in stacking and processing with the AstroIndexer Processing Suite",
                     "Ready-made sequences for OSC, broadband (LRGB / RGB) and narrowband (SHO / HOO)",
                     "Presets for every goal: Default Stack, Deep Stack, Sharp Focus"
                 ]
@@ -453,7 +453,7 @@ const translations = {
             subtitle: "AstroIndexer analyzes thousands of frames across multiple sessions and equipment combinations, so you can compare performance across your entire dataset instead of judging one night at a time.",
             comparison: {
                 label: "Equipment Performance Comparison",
-                desc: "Compare FWHM, ellipticity, SNR, star counts, tracking RMS, and moon phase impact across every setup you own."
+                desc: "Compare FWHM, SNR, star counts, and quality trends across setups. See moon impact alongside your quality timeline."
             },
             baseline: {
                 label: "Baseline Metrics Comparison",
@@ -702,8 +702,8 @@ const translations = {
                     description: "AstroIndexers eigener Plate Solver erkennt das Sternfeld, berechnet die WCS-L\u00f6sung und speichert native SIP-Verzeichnungskoeffizienten pro Frame \u2014 kein externes ASTAP oder astrometry.net n\u00f6tig. 18,6% schnellere mediane L\u00f6sungszeit als ASTAP."
                 },
                 stacking: {
-                    title: "Ein-Klick-Stacking",
-                    description: "QA-Scores sortieren jedes Sub in Exzellent, Gut, Akzeptabel und Ausschuss, dann \u00fcbergibt AstroIndexer die besten Frames an einen Stacker: Ein-Klick PixInsight AutoIntegrate oder automatisches Siril-Stacking, mit fertigen Sequenzen f\u00fcr OSC, Breitband und Schmalband."
+                    title: "Stacking & Bildverarbeitung",
+                    description: "Wählen Sie Frames anhand ihrer Qualität und Filterabdeckung aus. Stapeln und bearbeiten Sie die Aufnahmen in AstroIndexer oder übergeben Sie die Auswahl an PixInsight AutoIntegrate."
                 },
                 detector: {
                     title: "Objekt-Detektor",
@@ -754,12 +754,12 @@ const translations = {
                 ]
             },
             stacking: {
-                title: "Ein-Klick-Stacking, für Siril und PixInsight",
-                description: "AstroIndexer liest Ihre QA-Scores, sortiert jedes Sub in Exzellent, Gut, Akzeptabel und Ausschuss und balanciert Ihre Filter für Sie. Dann übergibt es die besten Frames direkt an einen Stacker — kein manuelles Setup, kein Jonglieren mit Skripten.",
+                title: "Stapeln und Bearbeiten in AstroIndexer",
+                description: "Wählen Sie anhand der gemessenen Bildqualität und Filterabdeckung die Frames für Ihren Stack aus. Prüfen Sie die Auswahl, stapeln und bearbeiten Sie die Aufnahmen in AstroIndexer oder übergeben Sie die ausgewählten Frames an PixInsight AutoIntegrate.",
                 points: [
                     "QA-gesteuerte Frame-Auswahl in Exzellent / Gut / Akzeptabel / Ausschuss, filterbalanciert",
                     "Automatisches PixInsight-Stacking via AutoIntegrate, mit RC-Astro-Tool-Erkennung (BlurX / StarX / NoiseX)",
-                    "Automatisches Siril-Stacking über AstroIndexers eigene Workflow-Skripte",
+                    "Integriertes Stacking und integrierte Bildverarbeitung mit der AstroIndexer Processing Suite",
                     "Fertige Sequenzen für OSC, Breitband (LRGB / RGB) und Schmalband (SHO / HOO)",
                     "Presets für jedes Ziel: Default Stack, Deep Stack, Sharp Focus"
                 ]
@@ -1063,7 +1063,7 @@ const translations = {
             subtitle: "AstroIndexer analysiert Tausende von Frames \u00fcber mehrere Sessions und Equipment-Kombinationen, sodass du die Performance \u00fcber deinen gesamten Datensatz vergleichen kannst \u2014 statt jede Nacht einzeln zu beurteilen.",
             comparison: {
                 label: "Equipment-Performance-Vergleich",
-                desc: "Vergleiche FWHM, Elliptizit\u00e4t, SNR, Sternanzahl, Tracking-RMS und Mondphasen-Einfluss \u00fcber jedes Setup, das du besitzt."
+                desc: "Vergleiche FWHM, SNR, Sternanzahl und Qualitätsverläufe deiner Setups. Die Zeitleiste zeigt auch den Einfluss des Mondes."
             },
             baseline: {
                 label: "Baseline-Metrik-Vergleich",
@@ -1312,8 +1312,8 @@ const translations = {
                     description: "El propio plate solver de AstroIndexer detecta el campo estelar, calcula la soluci\u00f3n WCS y guarda coeficientes de distorsi\u00f3n SIP nativos por frame \u2014 sin ASTAP ni astrometry.net externos que instalar. Tiempo mediano de resoluci\u00f3n un 18,6% m\u00e1s r\u00e1pido que ASTAP."
                 },
                 stacking: {
-                    title: "Apilado con un Clic",
-                    description: "Las puntuaciones de QA clasifican cada sub en Excelente, Bueno, Aceptable y Descartado, y AstroIndexer entrega los mejores frames a un apilador: PixInsight AutoIntegrate con un clic o apilado autom\u00e1tico con Siril, con secuencias listas para OSC, banda ancha y banda estrecha."
+                    title: "Apilado y procesado",
+                    description: "Selecciona los fotogramas según su calidad y cobertura por filtro. Apila y procesa en AstroIndexer o envía la selección a PixInsight AutoIntegrate."
                 },
                 detector: {
                     title: "Detector de Objetos",
@@ -1364,12 +1364,12 @@ const translations = {
                 ]
             },
             stacking: {
-                title: "Apilado con un Clic, para Siril y PixInsight",
-                description: "AstroIndexer lee tus puntuaciones de QA, clasifica cada sub en Excelente, Bueno, Aceptable y Descartado, y equilibra tus filtros por ti. Luego entrega los mejores frames directamente a un apilador — sin configuración manual, sin malabares con scripts.",
+                title: "Apila y procesa en AstroIndexer",
+                description: "Utiliza la calidad medida y la cobertura por filtro para elegir qué fotogramas incluir. Revisa la selección y apila y procesa en AstroIndexer, o envía los fotogramas seleccionados a PixInsight AutoIntegrate.",
                 points: [
                     "Selección de frames guiada por QA en Excelente / Bueno / Aceptable / Descartado, equilibrada por filtro",
                     "Apilado automático en PixInsight vía AutoIntegrate, con detección de herramientas RC Astro (BlurX / StarX / NoiseX)",
-                    "Apilado automático en Siril mediante los propios scripts de flujo de AstroIndexer",
+                    "Apilado y procesado integrados con AstroIndexer Processing Suite",
                     "Secuencias listas para OSC, banda ancha (LRGB / RGB) y banda estrecha (SHO / HOO)",
                     "Presets para cada objetivo: Default Stack, Deep Stack, Sharp Focus"
                 ]
@@ -1673,7 +1673,7 @@ const translations = {
             subtitle: "AstroIndexer analiza miles de frames a trav\u00e9s de m\u00faltiples sesiones y combinaciones de equipo, para que puedas comparar el rendimiento en todo tu conjunto de datos en lugar de juzgar una noche a la vez.",
             comparison: {
                 label: "Comparaci\u00f3n de rendimiento de equipo",
-                desc: "Compara FWHM, elipticidad, SNR, conteo de estrellas, RMS de seguimiento e impacto de fase lunar en cada configuraci\u00f3n que poseas."
+                desc: "Compara FWHM, SNR, recuento de estrellas y tendencias de calidad entre configuraciones. Consulta también el efecto de la Luna en la línea de tiempo."
             },
             baseline: {
                 label: "Comparaci\u00f3n de m\u00e9tricas base",

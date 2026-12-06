@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AstroIndexer - Professional astrophotography data management and analysis software. Version 1.0 RC1 adds a built-in plate solver, one-click stacking for Siril and PixInsight, an object detector, the Inspect Loupe, an expanded Backfocus Manager, and iOS &amp; Android companion apps.">
+    <meta name="description" content="AstroIndexer - Professional astrophotography data management and analysis software. Organize your imaging library, analyze frame quality, plan sessions, and stack and process your data.">
 
     <!-- Open Graph meta tags -->
     <meta property="og:title" content="AstroIndexer">
@@ -220,13 +220,13 @@
             <div class="equipment-perf-showcase">
                 <div class="equipment-perf-item">
                     <div class="equipment-perf-label" data-i18n="equipperf.comparison.label">Equipment Performance Comparison</div>
-                    <p class="equipment-perf-desc" data-i18n="equipperf.comparison.desc">Compare FWHM, ellipticity, SNR, star counts, tracking RMS, and moon phase impact across every setup you own.</p>
-                    <img src="screenshots/equipment_insights.png" alt="Equipment Performance Comparison" class="equipment-perf-img" loading="lazy">
+                    <p class="equipment-perf-desc" data-i18n="equipperf.comparison.desc">Compare FWHM, SNR, star counts, and quality trends across setups. See moon impact alongside your quality timeline.</p>
+                    <img src="screenshots/ui2/equipment-comparison.webp" alt="Imaging Intelligence comparing two real equipment setups with performance and quality timeline charts" class="equipment-perf-img" loading="lazy">
                 </div>
                 <div class="equipment-perf-item">
                     <div class="equipment-perf-label" data-i18n="equipperf.baseline.label">Baseline Metrics Comparison</div>
                     <p class="equipment-perf-desc" data-i18n="equipperf.baseline.desc">See statistical baselines and variation ranges for each telescope and camera combination to understand what consistently performs best.</p>
-                    <img src="screenshots/equipment_profiles.png" alt="Equipment Baseline Metrics" class="equipment-perf-img" loading="lazy">
+                    <img src="screenshots/ui2/equipment-baselines.webp" alt="Equipment Profiles showing baseline FWHM, HFR, SNR and other measurements for five setups" class="equipment-perf-img" loading="lazy">
                 </div>
             </div>
 
@@ -405,8 +405,8 @@
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
                     </div>
-                    <h3 data-i18n="features.items.stacking.title">One-Click Stacking</h3>
-                    <p data-i18n="features.items.stacking.description">QA scores sort every sub into Excellent, Good, Acceptable and Reject buckets, then AstroIndexer hands the keepers to a stacker: one-click PixInsight AutoIntegrate or automatic Siril stacking, with ready-made OSC, broadband and narrowband sequences.</p>
+                    <h3 data-i18n="features.items.stacking.title">Stacking &amp; Processing</h3>
+                    <p data-i18n="features.items.stacking.description">Choose frames using quality scores and filter coverage. Stack and process in AstroIndexer or hand the selection to PixInsight AutoIntegrate.</p>
                 </div>
 
                 <div class="feature-card">
@@ -589,18 +589,18 @@
             <!-- One-Click Stacking -->
             <div class="feature-detail">
                 <div class="feature-content">
-                    <h3 data-i18n="rc1.stacking.title">One-Click Stacking, for Siril and PixInsight</h3>
-                    <p data-i18n="rc1.stacking.description">AstroIndexer reads your QA scores, sorts every sub into Excellent, Good, Acceptable and Reject buckets, and balances your filters for you. Then it hands the keepers straight to a stacker — no manual set-up, no juggling scripts.</p>
+                    <h3 data-i18n="rc1.stacking.title">Stack and Process in AstroIndexer</h3>
+                    <p data-i18n="rc1.stacking.description">Use measured frame quality and filter coverage to choose what goes into your stack. Review the inputs, then stack and process in AstroIndexer or send the selected frames to PixInsight AutoIntegrate.</p>
                     <ul class="feature-points">
                         <li data-i18n="rc1.stacking.points.0">QA-driven frame selection into Excellent / Good / Acceptable / Reject buckets, filter-balanced</li>
                         <li data-i18n="rc1.stacking.points.1">Automatic PixInsight stacking via AutoIntegrate, with RC Astro tool detection (BlurX / StarX / NoiseX)</li>
-                        <li data-i18n="rc1.stacking.points.2">Automatic Siril stacking via AstroIndexer's own workflow scripts</li>
+                        <li data-i18n="rc1.stacking.points.2">Built-in stacking and processing with the AstroIndexer Processing Suite</li>
                         <li data-i18n="rc1.stacking.points.3">Ready-made sequences for OSC, broadband (LRGB / RGB) and narrowband (SHO / HOO)</li>
                         <li data-i18n="rc1.stacking.points.4">Presets for every goal: Default Stack, Deep Stack, Sharp Focus</li>
                     </ul>
                 </div>
                 <div class="feature-screenshot">
-                    <img src="screenshots/stacking_workflow.jpg" alt="AstroIndexer stacking workflow with QA frame buckets, filter balance and a Siril processing sequence" loading="lazy">
+                    <img src="screenshots/ui2/stacking-workflow.webp" alt="Stacking workspace showing the WR 134 frame selection, quality tiers and filter coverage" loading="lazy">
                 </div>
             </div>
 
@@ -1104,7 +1104,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="js/languages.js"></script>
+    <script src="js/languages.js?v=rc7-workflows"></script>
     <script>
         // Initialize smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
