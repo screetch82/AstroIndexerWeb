@@ -103,8 +103,8 @@ sub(r'\n\s*<a class="release-pill".*?</a>\n',
 # Wrap the hero image so it can serve as the morph target. loading="lazy" is
 # dropped: a lazy hero image can report a zero-height box, which would give the
 # morph the wrong landing rectangle (and it is above the fold regardless).
-sub(r'<img src="screenshots/01_Gallery\.png" alt="AstroIndexer Gallery View" loading="lazy">',
-    '<div id="heroSlot"><img src="screenshots/01_Gallery.png" alt="AstroIndexer Gallery View"></div>',
+sub(r'<img src="screenshots/ui2/gallery-overview\.webp" alt="AstroIndexer Gallery View" loading="lazy">',
+    '<div id="heroSlot"><img src="screenshots/ui2/gallery-overview.webp" alt="AstroIndexer Gallery View"></div>',
     'wrap hero image in #heroSlot')
 
 # ─────────────────────────────────────────────────────────────────────────
@@ -168,9 +168,9 @@ STYLES = r'''
    a scrubbed tween, so it is disabled here. */
 .navbar{opacity:0;transform:translateY(-100%);transition:none!important}
 
-/* morph target. aspect-ratio matches 01_Gallery.png so the box has a correct
+/* morph target. aspect-ratio matches the Gallery screenshot so the box has a correct
    height before the image decodes. */
-#heroSlot{position:relative;width:100%;aspect-ratio:2860/1624}
+#heroSlot{position:relative;width:100%;aspect-ratio:16/9}
 #heroSlot img{width:100%;height:100%;object-fit:cover;visibility:hidden}
 
 /* ── Lenis smooth scroll ─────────────────────────────────────
@@ -260,7 +260,7 @@ FILM = r'''
 ''' + only_review(REVIEW_FILM) + r'''    <div id="mediaStage">
       <video id="scrubVideo" autoplay muted playsinline preload="auto"
              poster="intro_poster.jpg" src="intro_vid_website.mp4#t=0.95"></video>
-      <img id="stageGallery" src="screenshots/01_Gallery.png" alt="">
+      <img id="stageGallery" src="screenshots/ui2/gallery-overview.webp" alt="">
     </div>
 
     <div id="heroActions">
