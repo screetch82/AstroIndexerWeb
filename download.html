@@ -93,7 +93,7 @@
                 <p class="ty-note" data-i18n="download.fallback">Choose your platform to start the download:</p>
                 <div class="ty-buttons">
                     <a href="https://f005.backblazeb2.com/file/astroindexer-releases/AstroIndexerSetup-latest.exe" class="btn-secondary">Windows (.exe)</a>
-                    <a href="https://f005.backblazeb2.com/file/astroindexer-releases/AstroIndexer-macOS-latest.dmg" class="btn-secondary">macOS (.dmg)</a>
+                    <a href="https://f005.backblazeb2.com/file/astroindexer-releases/AstroIndexer-macOS-latest.pkg" class="btn-secondary">Apple silicon · macOS 26+ (.pkg)</a>
                     <a href="https://f005.backblazeb2.com/file/astroindexer-releases/astroindexer_latest_amd64.deb" class="btn-secondary">Linux (.deb)</a>
                     <a href="https://f005.backblazeb2.com/file/astroindexer-releases/AstroIndexer-Linux-latest.tar.gz" class="btn-secondary">Linux (.tar.gz)</a>
                 </div>
@@ -263,12 +263,12 @@
         // badge, point the manual fallback link at the file, and auto-start the
         // download. The B2 files are cross-origin, so the `download` attribute is
         // advisory only; clicking still triggers a download because the browser
-        // cannot render an .exe/.dmg/.deb/.tar.gz inline.
+        // cannot render an .exe/.pkg/.deb/.tar.gz inline.
         (function () {
             var BASE = "https://f005.backblazeb2.com/file/astroindexer-releases/";
             var FILES = {
                 win: { file: "AstroIndexerSetup-latest.exe",     label: "Windows · Installer (.exe) · Windows 10+" },
-                mac: { file: "AstroIndexer-macOS-latest.dmg",     label: "macOS · Universal (.dmg) · macOS 12+" },
+                mac: { file: "AstroIndexer-macOS-latest.pkg",     label: "macOS · Apple silicon (.pkg) · macOS 26+" },
                 deb: { file: "astroindexer_latest_amd64.deb",     label: "Linux · Debian/Ubuntu (.deb)" },
                 tar: { file: "AstroIndexer-Linux-latest.tar.gz",  label: "Linux · Portable archive (.tar.gz)" }
             };

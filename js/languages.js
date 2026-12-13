@@ -384,7 +384,7 @@ const translations = {
                 detail: "Installer (.exe) \u00b7 Windows 10+"
             },
             macos: {
-                detail: "Universal (.dmg) \u00b7 macOS 12+"
+                detail: "Apple silicon (.pkg) \u00b7 macOS 26+"
             },
             linux: {
                 detail: "Archive (.tar.gz) \u00b7 Ubuntu 22.04+"
@@ -995,7 +995,7 @@ const translations = {
                 detail: "Installer (.exe) \u00b7 Windows 10+"
             },
             macos: {
-                detail: "Universal (.dmg) \u00b7 macOS 12+"
+                detail: "Apple silicon (.pkg) \u00b7 macOS 26+"
             },
             linux: {
                 detail: "Archiv (.tar.gz) \u00b7 Ubuntu 22.04+"
@@ -1605,7 +1605,7 @@ const translations = {
                 detail: "Instalador (.exe) \u00b7 Windows 10+"
             },
             macos: {
-                detail: "Universal (.dmg) \u00b7 macOS 12+"
+                detail: "Apple silicon (.pkg) \u00b7 macOS 26+"
             },
             linux: {
                 detail: "Archivo (.tar.gz) \u00b7 Ubuntu 22.04+"
