@@ -48,3 +48,52 @@ test('terms and license distinguish planned Standard from Professional in both l
         assert.match(html, /Derzeit ist nur (?:AstroIndexer )?Professional erh&auml;ltlich\. Standard ist geplant\./);
     }
 });
+
+function simulateCheckout(html, url) {
+    const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+        .find(([, body]) => body.includes('function openPaddleCheckout('))[1];
+    const calls = [];
+    const button = {};
+    const page = {
+        window: { location: new URL(url) }, URLSearchParams,
+        document: { documentElement: { lang: 'de' }, querySelector: () => button },
+        Paddle: {
+            Initialize: ({ token }) => calls.push(token.split('_')[0]),
+            Checkout: { open: opts => calls.push(opts) },
+        },
+    };
+    runInNewContext(script, page);
+    page.openPaddleCheckout();
+    return { calls, button };
+}
+
+test('the published Professional checkout stays live regardless of query parameters', () => {
+    for (const html of [read('index.source.html'), homepage]) {
+        for (const query of ['', '?paddleEnv=sandbox', '?paddle=sandbox&lang=de']) {
+            const { calls } = simulateCheckout(html, 'https://astroindexer.com/' + query);
+            assert.equal(calls.length, 2);
+            assert.equal(calls[0], 'live');
+            const { items, settings } = calls[1];
+            assert.equal(items.length, 1);
+            assert.equal(items[0].priceId, 'pri_01ksnfa6p0zb9qp5f3mt33qpwn');
+            assert.equal(items[0].quantity, 1);
+            assert.equal(settings.locale, 'de');
+            assert.equal(settings.successUrl, 'https://astroindexer.com/thank-you.html');
+        }
+    }
+});
+
+test('local and preview copies cannot start a real checkout', () => {
+    for (const url of ['http://localhost:8000/', 'http://127.0.0.1/', 'https://preview.example.org/', 'file:///index.html']) {
+        const { calls, button } = simulateCheckout(homepage, url);
+        assert.equal(calls.length, 0, url);
+        assert.equal(button.disabled, true);
+    }
+});
+
+test('the Pages artifact source contains the Apple Pay association file from Paddle', () => {
+    const raw = read('.well-known/apple-developer-merchantid-domain-association');
+    assert.match(raw, /^[a-f0-9]+$/i);
+    const association = JSON.parse(Buffer.from(raw, 'hex').toString('utf8'));
+    assert.ok(association.pspId && association.signature);
+});

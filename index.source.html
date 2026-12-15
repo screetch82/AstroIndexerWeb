@@ -1164,44 +1164,20 @@
 
     <!-- Paddle Checkout -->
     <script>
-        var PADDLE_CONFIG = {
-            production: {
-                token: 'live_ac6b4150fbe8ec58b87a37a7aca',
-                priceId: 'pri_01ksnfa6p0zb9qp5f3mt33qpwn'
-            },
-            sandbox: {
-                token: 'test_74a27ab7a36b29e9bb14269c977',
-                priceId: 'pri_01ksmv21n4731h14wtg0e7eeab'
-            }
-        };
-
-        var paddleQuery = new URLSearchParams(window.location.search);
-        var paddleEnvironment = (
-            paddleQuery.get('paddleEnv') === 'sandbox' ||
-            paddleQuery.get('paddle') === 'sandbox' ||
-            window.location.hostname === 'localhost' ||
-            window.location.hostname === '127.0.0.1'
-        ) ? 'sandbox' : 'production';
-        var paddleConfig = PADDLE_CONFIG[paddleEnvironment];
-
-        if (paddleEnvironment === 'sandbox') {
-            Paddle.Environment.set('sandbox');
+        // Only the approved origin can initialize live payments. A preview
+        // or a query string must never select a different Paddle account.
+        const liveCheckout = window.location.origin === 'https://astroindexer.com';
+        if (liveCheckout) {
+            Paddle.Initialize({ token: 'live_ac6b4150fbe8ec58b87a37a7aca' });
+        } else {
+            document.querySelector('[data-i18n="pricing.professional.cta"]').disabled = true;
         }
 
-        Paddle.Initialize({
-            token: paddleConfig.token,
-            eventCallback: function(data) {
-                // Logs every checkout lifecycle event (loaded, warning, error, completed)
-                // to the browser console so failures surface their real cause instead of
-                // the generic "Something went wrong" overlay. Safe to leave enabled.
-                console.log('[Paddle]', paddleEnvironment, data && data.name, data);
-            }
-        });
-
         function openPaddleCheckout() {
+            if (!liveCheckout) return;
             Paddle.Checkout.open({
                 items: [{
-                    priceId: paddleConfig.priceId,
+                    priceId: 'pri_01ksnfa6p0zb9qp5f3mt33qpwn',
                     quantity: 1
                 }],
                 settings: {
