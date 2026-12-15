@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const homepage = read('index.html');
+const download = read('download.html');
+
+test('only Professional is offered for purchase after the trial', () => {
+    // Load the actual dictionaries, including the download page's overrides.
+    const window = {};
+    const document = { readyState: 'loading', addEventListener() {} };
+    runInNewContext(read('js/languages.js'), { window, document });
+    const dictionary = [...download.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+        .find(([, body]) => body.includes('window.translations'));
+    runInNewContext(dictionary[1], { window });
+    for (const lang of ['en', 'de', 'es']) {
+        const { hero, pricing, download } = window.translations[lang];
+        assert.equal(pricing.professional.price.replace(/\D/g, ''), '89', lang);
+        for (const text of [hero.priceTeaser, download.upsell.text]) {
+            assert.ok(text.includes(pricing.professional.price), lang + ' ' + text);
+            assert.match(text, /Professional/);
+            assert.doesNotMatch(text, /49/);
+        }
+        assert.match(pricing.personal.duration, /planned|geplant|previsto/i);
+    }
+    assert.equal(homepage.match(/data-i18n="hero.priceTeaser"/g)?.length, 2);
+    assert.doesNotMatch(homepage.split('id="pricing"')[0] + download, /(?:€|&euro;)49|49\s*€/);
+    assert.equal(homepage.match(/onclick="openPaddleCheckout\(\)"/g)?.length, 1);
+    assert.match(homepage, /onclick="openPaddleCheckout\(\)" data-i18n="pricing.professional.cta"/);
+});
+
+test('each Mac FAQ matches the Apple silicon and macOS 26+ downloads', () => {
+    const requirements = read('faq.html').match(/<strong>macOS<\/strong>.*?<\/li>/g);
+    assert.equal(requirements.length, 3);
+    for (const text of requirements) {
+        assert.match(text, /26.*Apple/);
+        assert.match(text, /Intel.*(?:not supported|nicht unterstützt|no son compatibles)/);
+    }
+    for (const html of [homepage, download]) assert.match(html, /Apple silicon.*macOS 26\+/);
+});
+
+test('terms and license distinguish planned Standard from Professional in both languages', () => {
+    for (const page of ['agb.html', 'eula.html']) {
+        const html = read(page);
+        assert.match(html, /Only (?:AstroIndexer )?Professional is currently available for purchase\. Standard is planned\./);
+        assert.match(html, /Derzeit ist nur (?:AstroIndexer )?Professional erh&auml;ltlich\. Standard ist geplant\./);
+    }
+});

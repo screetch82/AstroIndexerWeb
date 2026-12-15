@@ -25,7 +25,7 @@ const translations = {
                 download: "Download Free",
                 learnMore: "Learn More"
             },
-            priceTeaser: "One-time purchase from \u20ac49 \u00b7 Free 14-day trial"
+            priceTeaser: "Free 14-day trial · Professional €89 (one-time)"
         },
 
         // Features Section
@@ -33,7 +33,7 @@ const translations = {
             title: "Powerful Features for Astrophotographers",
             subtitle: "Everything you need to organize, analyze, and understand your astronomical imaging data",
             badge: {
-                standard: "Standard",
+                standard: "Core",
                 pro: "Pro",
                 new: "New"
             },
@@ -523,8 +523,8 @@ const translations = {
 
         // Pricing Section
         pricing: {
-            title: "Choose Your Plan",
-            subtitle: "Flexible pricing for hobbyists and professionals",
+            title: "Pricing",
+            subtitle: "Try AstroIndexer free for 14 days or buy Professional. Standard is planned.",
             trial: {
                 title: "Free Trial",
                 price: "Free",
@@ -540,7 +540,7 @@ const translations = {
             personal: {
                 title: "Standard",
                 price: "\u20ac49",
-                duration: "one-time",
+                duration: "planned one-time price",
                 features: [
                     "Unlimited images",
                     "All core features",
@@ -548,13 +548,13 @@ const translations = {
                     "Session statistics & planning",
                     "Multi-computer license"
                 ],
-                cta: "Coming Soon"
+                cta: "Not yet available"
             },
             professional: {
                 title: "Professional",
                 price: "\u20ac89",
                 duration: "one-time",
-                badge: "Best Value",
+                badge: "Available now",
                 features: [
                     "Unlimited images",
                     "All core features",
@@ -636,7 +636,7 @@ const translations = {
                 download: "Kostenlos herunterladen",
                 learnMore: "Mehr erfahren"
             },
-            priceTeaser: "Einmaliger Kauf ab €49 · 14 Tage kostenlos testen"
+            priceTeaser: "14 Tage gratis testen · Professional einmalig 89\u00a0€"
         },
 
         // Features Section
@@ -644,7 +644,7 @@ const translations = {
             title: "Leistungsstarke Funktionen für Astrofotografen",
             subtitle: "Alles, was Sie brauchen, um Ihre astronomischen Bilddaten zu organisieren, analysieren und verstehen",
             badge: {
-                standard: "Standard",
+                standard: "Kernfunktion",
                 pro: "Pro",
                 new: "Neu"
             },
@@ -1133,8 +1133,8 @@ const translations = {
 
         // Pricing Section
         pricing: {
-            title: "W\u00e4hlen Sie Ihren Plan",
-            subtitle: "Flexible Preise f\u00fcr Hobbyisten und Profis",
+            title: "Preise",
+            subtitle: "Testen Sie AstroIndexer 14 Tage kostenlos oder kaufen Sie Professional. Standard ist geplant.",
             trial: {
                 title: "Kostenlose Testversion",
                 price: "Kostenlos",
@@ -1149,8 +1149,8 @@ const translations = {
             },
             personal: {
                 title: "Standard",
-                price: "49\u20ac",
-                duration: "einmalig",
+                price: "49\u00a0€",
+                duration: "geplanter Einmalpreis",
                 features: [
                     "Unbegrenzte Bilder",
                     "Alle Kernfunktionen",
@@ -1158,13 +1158,13 @@ const translations = {
                     "Session-Statistiken & Planung",
                     "Mehrcomputer-Lizenz"
                 ],
-                cta: "Bald verf\u00fcgbar"
+                cta: "Noch nicht erhältlich"
             },
             professional: {
-                title: "Professionell",
-                price: "89\u20ac",
+                title: "Professional",
+                price: "89\u00a0€",
                 duration: "einmalig",
-                badge: "Bestes Angebot",
+                badge: "Jetzt erhältlich",
                 features: [
                     "Unbegrenzte Bilder",
                     "Alle Kernfunktionen",
@@ -1246,7 +1246,7 @@ const translations = {
                 download: "Descarga Gratuita",
                 learnMore: "Más Información"
             },
-            priceTeaser: "Compra única desde €49 · Prueba gratuita de 14 días"
+            priceTeaser: "14 días gratis · Professional por 89\u00a0€ en un solo pago"
         },
 
         // Features Section
@@ -1254,7 +1254,7 @@ const translations = {
             title: "Funciones Avanzadas para Astrofotógrafos",
             subtitle: "Todo lo que necesitas para organizar, analizar y comprender tus datos de imagen astron\u00f3mica",
             badge: {
-                standard: "Est\u00e1ndar",
+                standard: "Básica",
                 pro: "Pro",
                 new: "Nuevo"
             },
@@ -1743,8 +1743,8 @@ const translations = {
 
         // Pricing Section
         pricing: {
-            title: "Elija su Plan",
-            subtitle: "Precios flexibles para aficionados y profesionales",
+            title: "Precios",
+            subtitle: "Prueba AstroIndexer gratis durante 14 días o compra Professional. La edición Standard está prevista para más adelante.",
             trial: {
                 title: "Prueba Gratuita",
                 price: "Gratis",
@@ -1758,9 +1758,9 @@ const translations = {
                 cta: "Iniciar Prueba Gratuita"
             },
             personal: {
-                title: "Est\u00e1ndar",
-                price: "49\u20ac",
-                duration: "pago \u00fanico",
+                title: "Standard",
+                price: "49\u00a0€",
+                duration: "precio previsto en un solo pago",
                 features: [
                     "Im\u00e1genes ilimitadas",
                     "Todas las funciones principales",
@@ -1768,13 +1768,13 @@ const translations = {
                     "Estad\u00edsticas y planificaci\u00f3n",
                     "Licencia multi-ordenador"
                 ],
-                cta: "Pr\u00f3ximamente"
+                cta: "Aún no disponible"
             },
             professional: {
-                title: "Profesional",
-                price: "89\u20ac",
+                title: "Professional",
+                price: "89\u00a0€",
                 duration: "pago \u00fanico",
-                badge: "Mejor Valor",
+                badge: "Ya disponible",
                 features: [
                     "Im\u00e1genes ilimitadas",
                     "Todas las funciones principales",

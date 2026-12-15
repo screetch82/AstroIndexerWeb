@@ -162,6 +162,11 @@ STYLES = r'''
 }
 #scrubHint span{display:block;margin-top:10px;font-size:18px;line-height:1;
   color:var(--accent);animation:mm-nudge 2s ease-in-out infinite}
+/* Keep the hint below the localized price and statement on narrow desktops. */
+@media (min-width:901px) and (max-width:1150px){
+  #scrubHint{bottom:12px}
+  #scrubHint span{margin-top:2px}
+}
 @keyframes mm-nudge{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
 
 /* navbar starts hidden; GSAP reveals it. The stock transition would fight
@@ -268,7 +273,7 @@ FILM = r'''
         <a href="#download" class="btn-primary btn-large">Download Free</a>
         <a href="newsletter/rc1/" class="btn-secondary btn-large">See what's new</a>
       </div>
-      <div class="note">One-time from &euro;49 &middot; free 14-day trial</div>
+      <div class="note" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</div>
     </div>
 
     <div id="heroStatement">

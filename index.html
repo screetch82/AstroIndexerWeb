@@ -59,6 +59,11 @@
 }
 #scrubHint span{display:block;margin-top:10px;font-size:18px;line-height:1;
   color:var(--accent);animation:mm-nudge 2s ease-in-out infinite}
+/* Keep the hint below the localized price and statement on narrow desktops. */
+@media (min-width:901px) and (max-width:1150px){
+  #scrubHint{bottom:12px}
+  #scrubHint span{margin-top:2px}
+}
 @keyframes mm-nudge{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
 
 /* navbar starts hidden; GSAP reveals it. The stock transition would fight
@@ -174,7 +179,7 @@ html.mm-static #heroSlot img{visibility:visible}
         <a href="#download" class="btn-primary btn-large">Download Free</a>
         <a href="newsletter/rc1/" class="btn-secondary btn-large">See what's new</a>
       </div>
-      <div class="note">One-time from &euro;49 &middot; free 14-day trial</div>
+      <div class="note" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</div>
     </div>
 
     <div id="heroStatement">
@@ -200,7 +205,7 @@ html.mm-static #heroSlot img{visibility:visible}
                         <span data-i18n="hero.cta.learnMore">Learn More</span>
                     </a>
                 </div>
-                <p class="hero-price-teaser" data-i18n="hero.priceTeaser">One-time purchase from &euro;49 &middot; Free 14-day trial</p>
+                <p class="hero-price-teaser" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</p>
                 <p class="hero-platforms" data-i18n="hero.platforms">Runs locally on your computer</p>
 
             </div>
@@ -499,21 +504,21 @@ html.mm-static #heroSlot img{visibility:visible}
 
                 <!-- Row 1: Core workflow -->
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">folder_special</div>
                     <h3 data-i18n="features.items.organization.title">Smart Organization</h3>
                     <p data-i18n="features.items.organization.description">7-stage scanning pipeline extracts 93+ fields from FITS and XISF headers. Supports SeeStar smart telescopes, NINA CSV integration, and stacked-image detection.</p>
                 </div>
 
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">photo_library</div>
                     <h3 data-i18n="features.items.gallery.title">Gallery &amp; File Browser</h3>
                     <p data-i18n="features.items.gallery.description">Browse 100,000+ frames with virtual scrolling, 6-level drill-down, smart filters by quality, equipment, and moon phase.</p>
                 </div>
 
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">build</div>
                     <h3 data-i18n="features.items.equipment.title">Equipment Manager</h3>
                     <p data-i18n="features.items.equipment.description">Auto-discovery from FITS headers with automatic filter recognition, gain/offset detection, QE sensor curves, calibration library, and Bortle sky brightness settings.</p>
@@ -521,21 +526,21 @@ html.mm-static #heroSlot img{visibility:visible}
 
                 <!-- Row 2: Data insights -->
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">bar_chart</div>
                     <h3 data-i18n="features.items.statistics.title">Statistics &amp; Reporting</h3>
                     <p data-i18n="features.items.statistics.description">Session statistics, exposure totals by target and filter, equipment performance baselines, and quality distribution analysis.</p>
                 </div>
 
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">calendar_month</div>
                     <h3 data-i18n="features.items.planning.title">Session Planner V2</h3>
                     <p data-i18n="features.items.planning.description">Equipment-aware target recommendations based on your optics, location, season, and sky conditions. 5-state project pipeline with Smart Plan scoring and moon analysis.</p>
                 </div>
 
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">stars</div>
                     <h3 data-i18n="features.items.catalogue.title">Catalogue Completion</h3>
                     <p data-i18n="features.items.catalogue.description">Track progress across 26+ astronomical catalogues including Messier, NGC, IC, Caldwell, and Sharpless with color-coded visual grids.</p>
@@ -543,21 +548,21 @@ html.mm-static #heroSlot img{visibility:visible}
 
                 <!-- Row 3: Automation & ecosystem -->
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">bolt</div>
                     <h3 data-i18n="features.items.autopilot.title">Autopilot Pipeline</h3>
                     <p data-i18n="features.items.autopilot.description">One-click automated workflow: scan folders, detect equipment, create calibration sets, run quality analysis, and Imaging Intelligence in a single pipeline.</p>
                 </div>
 
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">link</div>
                     <h3 data-i18n="features.items.integration.title">PixInsight &amp; AstroBin</h3>
                     <p data-i18n="features.items.integration.description">AstroBin gallery sync with published badges and acquisition push. PixInsight AutoIntegrate export with combination mode selection.</p>
                 </div>
 
                 <div class="feature-card">
-                    <span class="tier-badge standard" data-i18n="features.badge.standard">Standard</span>
+                    <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">public</div>
                     <h3 data-i18n="features.items.celestial.title">Sky Atlas &amp; Celestial Map</h3>
                     <p data-i18n="features.items.celestial.description">Interactive sky atlas with FOV overlays and mosaic positioning, plus a celestial map showing your imaging coverage across the sky.</p>
@@ -1049,8 +1054,8 @@ html.mm-static #heroSlot img{visibility:visible}
     <!-- Pricing Section -->
     <section id="pricing" class="pricing">
         <div class="container">
-            <h2 class="section-title" data-i18n="pricing.title">Choose Your Plan</h2>
-            <p class="section-subtitle" data-i18n="pricing.subtitle">Flexible pricing for hobbyists and professionals</p>
+            <h2 class="section-title" data-i18n="pricing.title">Pricing</h2>
+            <p class="section-subtitle" data-i18n="pricing.subtitle">Try AstroIndexer free for 14 days or buy Professional. Standard is planned.</p>
 
             <div class="pricing-grid">
                 <!-- Free Trial -->
@@ -1069,12 +1074,12 @@ html.mm-static #heroSlot img{visibility:visible}
                     <a href="#contact" class="btn-primary" onclick="openContactForm('Free Trial Request')" data-i18n="pricing.trial.cta">Request Free Trial</a>
                 </div>
 
-                <!-- Standard License (Coming Soon) -->
+                <!-- Standard License (planned) -->
                 <div class="pricing-card">
                     <h3 data-i18n="pricing.personal.title">Standard</h3>
                     <div class="price">
                         <span class="currency" data-i18n="pricing.personal.price">&euro;49</span>
-                        <span class="period" data-i18n="pricing.personal.duration">one-time</span>
+                        <span class="period" data-i18n="pricing.personal.duration">planned one-time price</span>
                     </div>
                     <ul class="features-list">
                         <li data-i18n="pricing.personal.features.0">Unlimited images</li>
@@ -1082,12 +1087,12 @@ html.mm-static #heroSlot img{visibility:visible}
                         <li data-i18n="pricing.personal.features.2">Equipment database</li>
                         <li data-i18n="pricing.personal.features.3">Session statistics &amp; planning</li>
                         <li data-i18n="pricing.personal.features.4">Multi-computer license</li>                    </ul>
-                    <span class="btn-coming-soon" data-i18n="pricing.personal.cta">Coming Soon</span>
+                    <span class="btn-coming-soon" data-i18n="pricing.personal.cta">Not yet available</span>
                 </div>
 
                 <!-- Professional License -->
                 <div class="pricing-card featured">
-                    <div class="badge" data-i18n="pricing.professional.badge">Best Value</div>
+                    <div class="badge" data-i18n="pricing.professional.badge">Available now</div>
                     <h3 data-i18n="pricing.professional.title">Professional</h3>
                     <div class="price">
                         <span class="currency" data-i18n="pricing.professional.price">&euro;89</span>
