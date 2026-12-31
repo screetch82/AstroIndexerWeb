@@ -5,8 +5,8 @@ Hi {first_name},
 
 Release Candidate 1 opens the final validation phase before the full 1.0
 launch, targeted for the end of summer 2026 - and it is the biggest step yet:
-a plate solver built into AstroIndexer, a QA-driven stacking workflow that
-drives Siril and PixInsight, an image object detector, brand-new iOS and
+a plate solver built into AstroIndexer, a stacking workflow that groups
+frames by quality, an image object detector, brand-new iOS and
 Android companions, the Inspect Loupe, and an expanded Backfocus Manager.
 
 Update to RC1:  https://astroindexer.com/download.html
@@ -25,12 +25,11 @@ Plus the new Inspect Loupe to pixel-peep any sub at 1:1 with live FWHM, HFR,
 PSF and histogram readouts.
 
 
-ONE-CLICK STACKING, SIRIL OR PIXINSIGHT
----------------------------------------
-AstroIndexer sorts your subs by QA score, balances your filters, then hands
-the keepers to a stacker: one-click PixInsight AutoIntegrate (with RC Astro
-tool detection), or automatic Siril stacking via AstroIndexer's own workflow
-scripts - each with ready-made sequences for OSC, broadband and narrowband.
+CHOOSE FRAMES FOR YOUR STACK
+----------------------------
+Compare frames by quality and check the exposure time for each filter.
+Choose the frames to stack or send your selection to PixInsight AutoIntegrate.
+Presets cover one-shot colour, broadband and narrowband images.
 
 
 SEE EVERY OBJECT IN THE FRAME

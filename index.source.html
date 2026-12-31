@@ -275,7 +275,7 @@
                 </div>
                 <div class="ecosystem-step">
                     <div class="ecosystem-label" data-i18n="ecosystem.process.label">Process</div>
-                    <div class="ecosystem-tools" data-i18n="ecosystem.process.tools">PixInsight &middot; APP &middot; Siril</div>
+                    <div class="ecosystem-tools" data-i18n="ecosystem.process.tools">PixInsight &middot; APP</div>
                 </div>
                 <div class="ecosystem-arrow">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -424,7 +424,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
                     </div>
                     <h3 data-i18n="features.items.loupe.title">Inspect Loupe</h3>
-                    <p data-i18n="features.items.loupe.description">Pixel-peep any sub at 1:1 with a magnifier loupe. Live FWHM, HFR, eccentricity, SNR and PixInsight-parity PSF metrics, plus a per-pixel RGB readout and histogram — without leaving the gallery.</p>
+                    <p data-i18n="features.items.loupe.description">Inspect stars at 1:1 in the gallery. Check star size and shape, read RGB values and view the histogram as you move across a frame.</p>
                 </div>
 
                 <div class="feature-card">
@@ -457,7 +457,7 @@
                     <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">photo_library</div>
                     <h3 data-i18n="features.items.gallery.title">Gallery &amp; File Browser</h3>
-                    <p data-i18n="features.items.gallery.description">Browse 100,000+ frames with virtual scrolling, 6-level drill-down, smart filters by quality, equipment, and moon phase.</p>
+                    <p data-i18n="features.items.gallery.description">Browse large collections and filter frames by quality, equipment or moon phase.</p>
                 </div>
 
                 <div class="feature-card">
@@ -478,7 +478,7 @@
                 <div class="feature-card">
                     <span class="tier-badge standard" data-i18n="features.badge.standard">Core</span>
                     <div class="feature-icon material-symbols-outlined">calendar_month</div>
-                    <h3 data-i18n="features.items.planning.title">Session Planner V2</h3>
+                    <h3 data-i18n="features.items.planning.title">Session Planner</h3>
                     <p data-i18n="features.items.planning.description">Equipment-aware target recommendations based on your optics, location, season, and sky conditions. 5-state project pipeline with Smart Plan scoring and moon analysis.</p>
                 </div>
 
@@ -573,10 +573,10 @@
             <div class="feature-detail reverse">
                 <div class="feature-content">
                     <h3 data-i18n="rc1.loupe.title">Pixel-Peep Any Frame with the Inspect Loupe</h3>
-                    <p data-i18n="rc1.loupe.description">A magnifier loupe for your subs. Move over the frame to inspect stars at 1:1, read live quality, PSF and PixInsight-parity metrics, and check the histogram — all without leaving the gallery.</p>
+                    <p data-i18n="rc1.loupe.description">Move the loupe across a frame to compare stars in the center and corners. Check the measurements and histogram without leaving the gallery.</p>
                     <ul class="feature-points">
                         <li data-i18n="rc1.loupe.points.0">Live FWHM, HFR, eccentricity and SNR as you move across the frame</li>
-                        <li data-i18n="rc1.loupe.points.1">PixInsight-parity metrics (PSFSNR / PSFSW) side by side</li>
+                        <li data-i18n="rc1.loupe.points.1">View PSFSNR and PSFSW estimates side by side</li>
                         <li data-i18n="rc1.loupe.points.2">Per-pixel RGB readout and an RGB histogram with log and percentile toggles</li>
                         <li data-i18n="rc1.loupe.points.3">Fit, 1:1 and WCS inspect modes for fast triage</li>
                     </ul>
@@ -679,9 +679,9 @@
             <div class="feature-detail">
                 <div class="feature-content">
                     <h3 data-i18n="details.gallery.title">Gallery View</h3>
-                    <p data-i18n="details.gallery.description">Browse your entire astrophotography collection with lightning-fast virtual scrolling. View thumbnails of 100,000+ images without lag.</p>
+                    <p data-i18n="details.gallery.description">Start with a catalogue and drill down to an individual frame. Filter the results to find exposures from a particular setup or night.</p>
                     <ul class="feature-points">
-                        <li data-i18n="details.gallery.points.0">Virtual scrolling for unlimited images</li>
+                        <li data-i18n="details.gallery.points.0">Scroll through thumbnails in large libraries</li>
                         <li data-i18n="details.gallery.points.1">Quick preview with FITS header data</li>
                         <li data-i18n="details.gallery.points.2">Batch operations and tagging</li>
                     </ul>
@@ -728,12 +728,12 @@
             <!-- Quality Analysis -->
             <div class="feature-detail reverse">
                 <div class="feature-content">
-                    <h3 data-i18n="details.quality.title">Advanced Quality Analysis</h3>
-                    <p data-i18n="details.quality.description">Comprehensive image quality metrics with FWHM, HFR, eccentricity, and star count analysis. Automatically grade and sort your images to identify the best frames for stacking.</p>
+                    <h3 data-i18n="details.quality.title">Quality Analysis</h3>
+                    <p data-i18n="details.quality.description">Compare exposures before stacking. Check star size, shape and signal, then review frames flagged for problems such as clouds or poor focus.</p>
                     <ul class="feature-points">
-                        <li data-i18n="details.quality.points.0">Real-time FWHM and HFR calculations</li>
-                        <li data-i18n="details.quality.points.1">Automatic quality scoring</li>
-                        <li data-i18n="details.quality.points.2">Batch analysis capabilities</li>
+                        <li data-i18n="details.quality.points.0">Compare FWHM, HFR and eccentricity across frames</li>
+                        <li data-i18n="details.quality.points.1">Review quality scores and warnings together</li>
+                        <li data-i18n="details.quality.points.2">Analyze a batch of exposures in one run</li>
                     </ul>
                 </div>
                 <div class="feature-screenshot">
@@ -762,7 +762,7 @@
             <!-- Session Planner -->
             <div class="feature-detail reverse">
                 <div class="feature-content">
-                    <h3 data-i18n="details.planner.title">Session Planner V2</h3>
+                    <h3 data-i18n="details.planner.title">Session Planner</h3>
                     <p data-i18n="details.planner.description">Recommends suitable targets based on your equipment capabilities, observing location, time of year, and sky conditions. 5-state project pipeline with Smart Plan scoring.</p>
                     <ul class="feature-points">
                         <li data-i18n="details.planner.points.0">Equipment-aware suitability scoring: matches targets to your focal length, sensor, and FOV</li>
@@ -830,7 +830,7 @@
             <div class="feature-detail reverse">
                 <div class="feature-content">
                     <h3 data-i18n="details.stacking.title">Stacking Advisor</h3>
-                    <p data-i18n="details.stacking.description">PixInsight-aligned frame selection with Winsorized Sigma Clipping at threshold 2.2. AutoIntegrate Combination Recommender selects the optimal palette from 11 options based on your filters and object type.</p>
+                    <p data-i18n="details.stacking.description">Compare the quality and number of frames for each filter. Review the color palette suggested for your filters and target before exporting to AutoIntegrate.</p>
                     <ul class="feature-points">
                         <li data-i18n="details.stacking.points.0">Intelligent palette selection: SHO, HOO, LRGB, Dynamic SHO, and more</li>
                         <li data-i18n="details.stacking.points.1">Frame quality tiers: Excellent, Good, Poor with per-filter balance</li>
@@ -865,15 +865,15 @@
     <section id="ml-analytics" class="ml-analytics">
         <div class="container">
             <h2 class="section-title" data-i18n="ml.title">AI-Powered Analytics</h2>
-            <p class="section-subtitle" data-i18n="ml.subtitle">40 Patterns Across 9 Categories -- Discover What Your Data Reveals</p>
+            <p class="section-subtitle" data-i18n="ml.subtitle">What makes your best imaging nights stand out?</p>
 
             <!-- ML Dashboard -->
             <div class="feature-detail">
                 <div class="feature-content">
                     <h3 data-i18n="ml.dashboard.title">Imaging Intelligence Dashboard</h3>
-                    <p data-i18n="ml.dashboard.description">40 patterns across seasonal, moon, equipment, focus, thermal, atmospheric, optical, and optimization categories. Every pattern includes confidence scores and actionable recommendations.</p>
+                    <p data-i18n="ml.dashboard.description">Compare sessions to see how moonlight, temperature and equipment affect your images. Review the measurements behind each finding before changing your setup.</p>
                     <ul class="feature-points">
-                        <li data-i18n="ml.dashboard.points.0">Real-time quality predictions</li>
+                        <li data-i18n="ml.dashboard.points.0">Find recurring patterns in your imaging history</li>
                         <li data-i18n="ml.dashboard.points.1">Performance trend analysis</li>
                         <li data-i18n="ml.dashboard.points.2">Equipment recommendations</li>
                     </ul>
@@ -1100,7 +1100,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="js/languages.js?v=texts-20261231"></script>
+    <script src="js/languages.js?v=copy-20261231"></script>
     <script>
         // Initialize smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {

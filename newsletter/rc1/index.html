@@ -19,7 +19,7 @@
       inline styles, no dependency on /css/style.css) so this point-in-time
       newsletter renders identically for years regardless of future site-CSS
       changes, and stays portable as the email's "view in browser" target.
-      Brand tokens below mirror the site's Planner V2 theme (css/style.css).
+      Brand tokens below mirror the site's planner theme (css/style.css).
     -->
     <style>
         :root {
@@ -331,8 +331,8 @@
             <p>
                 This is a major milestone. RC1 is not another beta drop &mdash; it is the build we
                 believe is ready to become 1.0, out in your hands for one last round of real-library
-                validation. It lands a plate solver built directly into AstroIndexer, a QA-driven
-                stacking workflow that drives both Siril and PixInsight, an image object detector,
+                validation. It lands a plate solver built directly into AstroIndexer, a stacking
+                workflow that groups frames by quality, an image object detector,
                 brand-new iOS and Android companions, the Inspect Loupe, an expanded Backfocus Manager,
                 and share-ready image export, on top of dozens of workflow refinements.
             </p>
@@ -377,19 +377,18 @@
         <div class="wrap">
             <div class="row">
                 <div class="media">
-                    <img src="img/loupe.jpg" alt="The Inspect Loupe magnifying stars at 1:1 on a frame of Arp 320, with live quality and PSF metrics and an RGB histogram alongside">
+                    <img src="img/loupe.jpg" alt="The Inspect Loupe magnifying a star field in WR 134, with FITS metadata and an RGB histogram alongside">
                 </div>
                 <div class="content">
                     <div class="kicker blue">New</div>
                     <h2>Pixel-peep any frame with the Inspect Loupe</h2>
                     <p class="body">
-                        A magnifier loupe for your subs. Move over the frame to inspect stars at 1:1,
-                        read live quality, PSF and PixInsight-parity metrics, and check the histogram
-                        &mdash; all without leaving the gallery.
+                        Move the loupe across a frame to inspect stars at 1:1, see how their shape
+                        changes across the field and check the histogram right in the gallery.
                     </p>
                     <ul class="points">
                         <li>Live FWHM, HFR, eccentricity and SNR as you move across the frame</li>
-                        <li>PixInsight-parity metrics (PSFSNR / PSFSW) side by side</li>
+                        <li>PSFSNR and PSFSW readings side by side</li>
                         <li>Per-pixel RGB readout and an RGB histogram with log and percentile toggles</li>
                         <li>Fit, 1:1 and WCS inspect modes for fast triage</li>
                     </ul>
@@ -405,22 +404,21 @@
         <div class="wrap">
             <div class="row">
                 <div class="media">
-                    <img src="img/stacking.jpg" alt="AstroIndexer stacking workflow with QA frame buckets, filter balance, and a Siril processing sequence for a HOO plus RGB stars narrowband composition">
+                    <img src="img/stacking.jpg" alt="Stacking workspace showing the selected frames for WR 134, their quality and the exposure time for each filter">
                 </div>
                 <div class="content">
                     <div class="kicker">New</div>
-                    <h2>One-click stacking, for Siril and PixInsight</h2>
+                    <h2>Choose frames for your stack</h2>
                     <p class="body">
-                        AstroIndexer reads your QA scores, sorts every sub into Excellent, Good,
-                        Acceptable and Reject buckets, and balances your filters for you. Then it hands
-                        the keepers straight to a stacker &mdash; no manual set-up, no juggling scripts.
+                        Compare the frames in each quality group and check how much exposure time
+                        you have for each filter. Choose the frames to stack or send your selection
+                        to PixInsight AutoIntegrate.
                     </p>
                     <ul class="points">
-                        <li>QA-driven frame selection into Excellent / Good / Acceptable / Reject buckets, filter-balanced</li>
+                        <li>Frame selection by quality and filter coverage</li>
                         <li>Automatic PixInsight stacking via AutoIntegrate, with RC Astro tool detection (BlurX / StarX / NoiseX)</li>
-                        <li>Automatic Siril stacking via AstroIndexer's own workflow scripts</li>
+                        <li>Stacking presets for different quality and exposure goals</li>
                         <li>Ready-made sequences for OSC, broadband (LRGB / RGB) and narrowband (SHO / HOO)</li>
-                        <li>Presets for every goal: Default Stack, Deep Stack, Sharp Focus</li>
                     </ul>
                 </div>
             </div>

@@ -61,7 +61,8 @@ Source screenshots live in the app repo at
 ```bash
 sips -s format jpeg -s formatOptions 82 --resampleWidth 1920 "<gallery src>"     --out img/gallery.jpg
 sips -s format jpeg -s formatOptions 82 --resampleWidth 1500 "<platesolver src>" --out img/platesolver.jpg
-sips -s format jpeg -s formatOptions 82 --resampleWidth 1500 "<loupe src>"       --out img/loupe.jpg
+ffmpeg -i ../../screenshots/ui2/inspect-loupe.webp -q:v 2 -frames:v 1 img/loupe.jpg
+ffmpeg -i ../../screenshots/ui2/stacking-workflow.webp -q:v 2 -frames:v 1 img/stacking.jpg
 sips -s format jpeg -s formatOptions 82 --resampleWidth 1500 "<backfocus src>"   --out img/backfocus.jpg
 sips -s format jpeg -s formatOptions 85 --resampleWidth 720  "<mobile src>"      --out img/mobile.jpg
 ```
@@ -71,8 +72,8 @@ sips -s format jpeg -s formatOptions 85 --resampleWidth 720  "<mobile src>"     
 - **App Store link** points to `id6772704017`. The mobile section says "iOS - live now on
   the App Store" (iOS only, per owner).
 - **18.6% vs ASTAP** is published as-is per your confirmation.
-- **Stacking** copy names both engines - PixInsight AutoIntegrate and Siril via
-  AstroIndexer workflow scripts - across OSC / broadband / narrowband.
+- **Stacking** describes frame selection and optional PixInsight AutoIntegrate
+  handoff. The JPEG for the email uses the website's `screenshots/ui2/stacking-workflow.webp`.
 - **Image Overlay Export** is a full row on the page but folded into "Also new" in the
   email (its screenshot has several "Object not processed" placeholder cards). Swap for a
   fuller capture if you want it promoted to an email row.

@@ -28,12 +28,12 @@
     "loupe": {
       "kicker": "Neu",
       "title": "Die Inspect-Lupe",
-      "body": "Jedes Sub bei 1:1 begutachten — mit Live-FWHM, HFR und PixInsight-konformen Metriken, ohne die Galerie zu verlassen."
+      "body": "Prüfen Sie Sterne in der Galerie bei 1:1. Die Lupe zeigt FWHM, HFR und Sternform direkt im Bild."
     },
     "stacking": {
       "kicker": "Neu",
       "title": "Ein-Klick-Stacking",
-      "body": "QA-sortierte Frames direkt an PixInsight AutoIntegrate oder Siril — fertig für OSC, Breitband und Schmalband."
+      "body": "Wählen Sie Aufnahmen nach Qualität und Filter aus. Nutzen Sie Vorlagen für Farbkameras, Breitband und Schmalband."
     },
     "detector": {
       "kicker": "Neu",

@@ -59,8 +59,8 @@ CHAPTERS = {
 }
 HIGHLIGHTS = [
     "Built-in plate solver — native WCS with a full SIP distortion model, stored per frame. 18.6% faster median solve than ASTAP, with no external solver to install.",
-    "Inspect Loupe — examine any sub at 1:1 with live FWHM, HFR, eccentricity and SNR, plus PixInsight-parity PSF metrics.",
-    "One-click stacking — QA-sorted frames handed to PixInsight AutoIntegrate or Siril, with ready-made OSC, broadband and narrowband sequences.",
+    "Inspect Loupe — examine stars at 1:1 and read FWHM, HFR, eccentricity and SNR as you move across a frame.",
+    "Stacking — choose frames by quality and filter coverage, with presets for one-shot colour, broadband and narrowband images.",
     "Object Detector — every catalogued object identified on a solved frame, cross-matched against LEDA, SDSS, MCG and 2MASX.",
     "Backfocus Manager — your imaging train drawn to scale, with the exact spacer combination for each sensor's required backfocus.",
     "Companion apps — browse your catalogue and pipeline status on iOS (live on the App Store) and Android (in final review).",
@@ -69,7 +69,7 @@ TITLE = "AstroIndexer 1.0 RC1 — built-in plate solver, one-click stacking, and
 INTRO = (
     "AstroIndexer 1.0 Release Candidate 1 is the biggest step yet toward the full 1.0 "
     "release. It adds a plate solver built directly into AstroIndexer, one-click stacking "
-    "that drives PixInsight or Siril, an object detector, the Inspect Loupe, an expanded "
+    "with optional handoff to PixInsight AutoIntegrate, an object detector, the Inspect Loupe, an expanded "
     "Backfocus Manager, and companion apps for iOS and Android."
 )
 

@@ -67,7 +67,11 @@
     <section class="doc-section">
         <div class="container">
             <h2>Getting Started</h2>
-            <p class="section-lead">AstroIndexer indexes your astrophotography files, measures quality metrics with PixInsight-grade accuracy, detects patterns with Imaging Intelligence, and helps you plan your imaging season.</p>
+            <p class="section-lead">
+                <span data-lang-content="en">Organize your images, compare exposures and plan your next session. Imaging Intelligence helps you spot patterns across nights.</span>
+                <span data-lang-content="de" style="display:none">Organisieren Sie Ihre Bilder, vergleichen Sie Aufnahmen und planen Sie Ihre nächste Aufnahmenacht. Mit Imaging Intelligence erkennen Sie wiederkehrende Muster über mehrere Nächte hinweg.</span>
+                <span data-lang-content="es" style="display:none">Organiza tus imágenes, compara las tomas y planifica la próxima sesión. Imaging Intelligence te ayuda a detectar patrones entre distintas noches.</span>
+            </p>
 
             <div class="steps-grid">
                 <div class="step-card">
@@ -116,7 +120,11 @@
                         </div>
                         <div>
                             <h4>Gallery</h4>
-                            <p>A 3-column hierarchical browser for navigating your image library: Catalogues and Targets on the left, Variants and Panels in the center, Filters and Files on the right. Supports virtual scrolling for libraries with 100,000+ images, quick-preview with FITS header data, and batch operations.</p>
+                            <p>
+                                <span data-lang-content="en">Browse catalogues and targets, then narrow your selection by filter or imaging set. Preview frames with their FITS headers and apply actions to several files at once.</span>
+                                <span data-lang-content="de" style="display:none">Durchsuchen Sie Kataloge und Objekte und grenzen Sie Ihre Auswahl nach Filter oder Aufnahmeserie ein. Zeigen Sie die Vorschau mit den FITS-Kopfdaten an und bearbeiten Sie mehrere Dateien auf einmal.</span>
+                                <span data-lang-content="es" style="display:none">Explora catálogos y objetos y acota la selección por filtro o conjunto de tomas. Previsualiza cada imagen con su cabecera FITS y aplica acciones a varios archivos a la vez.</span>
+                            </p>
                         </div>
                     </div>
 
@@ -141,7 +149,11 @@
                         </div>
                         <div>
                             <h4>Quality Analysis</h4>
-                            <p>Measures FWHM (star sharpness), HFR (star size), SNR (signal-to-noise ratio), and eccentricity (star elongation) using Moffat PSF fitting. Produces a 0-100 quality score per frame with PixInsight-grade accuracy (within ~5% of SubframeSelector values). Automatically tags rejects and identifies best frames for stacking.</p>
+                            <p>
+                                <span data-lang-content="en">Compare star size (FWHM and HFR), shape (eccentricity) and signal-to-noise ratio (SNR) across exposures. Use the quality score and warnings to decide which frames to stack.</span>
+                                <span data-lang-content="de" style="display:none">Vergleichen Sie Sterngröße (FWHM und HFR), Sternform (Exzentrizität) und Signal-Rausch-Verhältnis (SNR) verschiedener Aufnahmen. Nutzen Sie die Bewertung und die Warnungen, um Aufnahmen für den Stack auszuwählen.</span>
+                                <span data-lang-content="es" style="display:none">Compara el tamaño de las estrellas (FWHM y HFR), su forma (excentricidad) y la relación señal-ruido (SNR) entre tomas. Usa la puntuación de calidad y los avisos para elegir qué tomas apilar.</span>
+                            </p>
                         </div>
                     </div>
 
@@ -185,7 +197,7 @@
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         </div>
                         <div>
-                            <h4>Session Planner V2</h4>
+                            <h4 data-i18n="details.planner.title">Session Planner</h4>
                             <p>Manages the full imaging project lifecycle through 5 states: Queued, Planned, Scheduled, Active, and Completed. Includes target discovery with suitability scoring, equipment and exposure plan configuration, night scheduling with altitude/moon calculations, and NINA sequence export.</p>
                         </div>
                     </div>
@@ -274,7 +286,7 @@
                     <ul>
                         <li>N.I.N.A, SGPro, APT, Voyager</li>
                         <li>Seestar S50, ASIair</li>
-                        <li>PixInsight, Siril</li>
+                        <li>PixInsight</li>
                     </ul>
                 </div>
             </div>
@@ -289,7 +301,11 @@
             <div class="integration-grid">
                 <div class="integration-item">
                     <h4>PixInsight</h4>
-                    <p>Export file lists for BatchPreprocessing, import SubframeSelector measurements, and compare quality scores with PixInsight's own analysis. AstroIndexer also ships an optional <a href="pixinsight-plate-solver.html">PixInsight plate-solver plugin</a> that solves processed and final frames ASTAP and astrometry.net cannot - installed in one click from a signed update repository.</p>
+                    <p>
+                        <span data-lang-content="en">Export file lists for BatchPreprocessing and import SubframeSelector measurements for review. Install the optional <a href="pixinsight-plate-solver.html">PixInsight plate-solver plugin</a> to solve processed and final images.</span>
+                        <span data-lang-content="de" style="display:none">Exportieren Sie Dateilisten für BatchPreprocessing und importieren Sie Messwerte aus SubframeSelector zur Prüfung. Installieren Sie das optionale <a href="pixinsight-plate-solver.html">Plate-Solver-Plugin für PixInsight</a>, um die Himmelskoordinaten bearbeiteter und fertiger Bilder zu bestimmen.</span>
+                        <span data-lang-content="es" style="display:none">Exporta listas de archivos para BatchPreprocessing e importa mediciones de SubframeSelector para revisarlas. Instala el <a href="pixinsight-plate-solver.html">complemento opcional de resolución astrométrica para PixInsight</a> para resolver imágenes procesadas y finales.</span>
+                    </p>
                 </div>
                 <div class="integration-item">
                     <h4>N.I.N.A</h4>
@@ -354,7 +370,7 @@
         </div>
     </footer>
 
-    <script src="js/languages.js"></script>
+    <script src="js/languages.js?v=copy-20261231"></script>
     <script src="js/contact-form.js"></script>
 </body>
 </html>

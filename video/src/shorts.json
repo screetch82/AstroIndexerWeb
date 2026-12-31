@@ -194,8 +194,8 @@
           "id": "calib",
           "kind": "beat",
           "audio": "svo/quality/calib.mp3",
-          "text": "Calibrated to PixInsight's SubframeSelector within ten percent, so the numbers you already trust just carry over.",
-          "caption": "Calibrated to PixInsight",
+          "text": "Compare the scores and look at the stars in each frame before you choose which exposures to stack.",
+          "caption": "Compare frames before stacking",
           "region": [
             0.5,
             0.18,
@@ -377,8 +377,8 @@
       "id": "planner",
       "feature": "Session Planner",
       "shot": "shots/planner.jpg",
-      "shotW": 2600,
-      "shotH": 1474,
+      "shotW": 1600,
+      "shotH": 900,
       "music": "music/shorts_bed.wav",
       "segments": [
         {

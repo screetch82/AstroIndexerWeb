@@ -28,12 +28,12 @@
     "loupe": {
       "kicker": "Nuevo",
       "title": "La lupa de inspección",
-      "body": "Examina cualquier sub a 1:1 con FWHM, HFR y métricas equivalentes a PixInsight en vivo, sin salir de la galería."
+      "body": "Examina las estrellas a escala 1:1 en la galería. La lupa muestra su forma y los valores de FWHM y HFR."
     },
     "stacking": {
       "kicker": "Nuevo",
       "title": "Apilado con un clic",
-      "body": "Frames ordenados por QA directos a PixInsight AutoIntegrate o Siril — listos para OSC, banda ancha y banda estrecha."
+      "body": "Elige tomas por calidad y filtro. Usa ajustes para cámaras a color, banda ancha y banda estrecha."
     },
     "detector": {
       "kicker": "Nuevo",

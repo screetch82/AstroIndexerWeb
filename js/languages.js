@@ -44,7 +44,7 @@ const translations = {
                 },
                 gallery: {
                     title: "Gallery & File Browser",
-                    description: "Browse 100,000+ frames with virtual scrolling, 6-level drill-down, smart filters by quality, equipment, and moon phase."
+                    description: "Browse large collections and filter frames by quality, equipment or moon phase."
                 },
                 equipment: {
                     title: "Equipment Manager",
@@ -55,7 +55,7 @@ const translations = {
                     description: "Session statistics, exposure totals by target and filter, equipment performance baselines, and quality distribution analysis."
                 },
                 planning: {
-                    title: "Session Planner V2",
+                    title: "Session Planner",
                     description: "Equipment-aware target recommendations based on your optics, location, season, and sky conditions. 5-state project pipeline with Smart Plan scoring and moon analysis."
                 },
                 catalogue: {
@@ -100,7 +100,7 @@ const translations = {
                 },
                 loupe: {
                     title: "Inspect Loupe",
-                    description: "Pixel-peep any sub at 1:1 with a magnifier loupe. Live FWHM, HFR, eccentricity, SNR and PixInsight-parity PSF metrics, plus a per-pixel RGB readout and histogram — without leaving the gallery."
+                    description: "Inspect stars at 1:1 in the gallery. Check star size and shape, read RGB values and view the histogram as you move across a frame."
                 },
                 backfocus: {
                     title: "Backfocus Manager",
@@ -134,10 +134,10 @@ const translations = {
             },
             loupe: {
                 title: "Pixel-Peep Any Frame with the Inspect Loupe",
-                description: "A magnifier loupe for your subs. Move over the frame to inspect stars at 1:1, read live quality, PSF and PixInsight-parity metrics, and check the histogram — all without leaving the gallery.",
+                description: "Move the loupe across a frame to compare stars in the center and corners. Check the measurements and histogram without leaving the gallery.",
                 points: [
                     "Live FWHM, HFR, eccentricity and SNR as you move across the frame",
-                    "PixInsight-parity metrics (PSFSNR / PSFSW) side by side",
+                    "View PSFSNR and PSFSW estimates side by side",
                     "Per-pixel RGB readout and an RGB histogram with log and percentile toggles",
                     "Fit, 1:1 and WCS inspect modes for fast triage"
                 ]
@@ -202,9 +202,9 @@ const translations = {
             subtitle: "Powerful tools designed for serious astrophotographers",
             gallery: {
                 title: "Gallery & File Browser",
-                description: "Browse your entire astrophotography collection with lightning-fast virtual scrolling. 6-level drill-down from catalogues to individual files, smart filters by quality, equipment, moon phase, and more.",
+                description: "Start with a catalogue and drill down to an individual frame. Filter the results to find exposures from a particular setup or night.",
                 points: [
-                    "Virtual scrolling for 100,000+ images without lag",
+                    "Scroll through thumbnails in large libraries",
                     "Smart filters with hierarchical categories",
                     "AstroBin published badges on target cards",
                     "Quality, calibration, and filter badges at a glance"
@@ -233,11 +233,11 @@ const translations = {
             },
             quality: {
                 title: "Quality Analysis",
-                description: "Measures 32+ quality metrics per frame using Moffat 7-parameter PSF fitting with 3-phase outlier removal. V4 scorer with fatal defect pre-gate catches fog, clouds, and defocus before scoring.",
+                description: "Compare exposures before stacking. Check star size, shape and signal, then review frames flagged for problems such as clouds or poor focus.",
                 points: [
-                    "Within 1.5% of PixInsight SubframeSelector accuracy",
-                    "10 automatic defect detectors (fog, trailing, gradients, tilt, coma)",
-                    "9 quality multipliers with adaptive per-equipment baselines",
+                    "Compare FWHM, HFR and eccentricity across frames",
+                    "Review quality scores and warnings together",
+                    "Analyze a batch of exposures in one run",
                     "Sensor heatmaps showing FWHM, SNR, and aberration across the field"
                 ]
             },
@@ -253,7 +253,7 @@ const translations = {
                 ]
             },
             planner: {
-                title: "Session Planner V2",
+                title: "Session Planner",
                 description: "Recommends suitable targets based on your equipment capabilities, observing location, time of year, and sky conditions. 5-state project pipeline (Queued, Planned, Scheduled, Active, Completed) with Smart Plan scoring.",
                 points: [
                     "Equipment-aware suitability scoring: matches targets to your focal length, sensor, and FOV",
@@ -306,7 +306,7 @@ const translations = {
             },
             stacking: {
                 title: "Stacking Advisor",
-                description: "PixInsight-aligned frame selection with Winsorized Sigma Clipping at threshold 2.2. AutoIntegrate Combination Recommender selects the optimal palette from 11 options based on your filters and object type.",
+                description: "Compare the quality and number of frames for each filter. Review the color palette suggested for your filters and target before exporting to AutoIntegrate.",
                 points: [
                     "Intelligent palette selection: SHO, HOO, LRGB, Dynamic SHO, and more",
                     "Frame quality tiers: Excellent, Good, Poor with per-filter balance",
@@ -319,12 +319,12 @@ const translations = {
         // Imaging Intelligence Section
         ml: {
             title: "Imaging Intelligence",
-            subtitle: "40 Patterns Across 9 Categories -- Discover What Your Data Reveals",
+            subtitle: "What makes your best imaging nights stand out?",
             dashboard: {
                 title: "Imaging Intelligence Dashboard",
-                description: "40 patterns across seasonal, moon, equipment, focus, thermal, atmospheric, optical, and optimization categories. Every pattern includes confidence scores and actionable recommendations.",
+                description: "Compare sessions to see how moonlight, temperature and equipment affect your images. Review the measurements behind each finding before changing your setup.",
                 points: [
-                    "40 patterns discovered from YOUR imaging history",
+                    "Find recurring patterns in your imaging history",
                     "Confidence-scored insights with specific actions",
                     "AI-powered summaries via GPT-4o or Claude"
                 ]
@@ -483,7 +483,7 @@ const translations = {
             title: "Works With Your Existing Workflow",
             subtitle: "AstroIndexer complements the tools you already use",
             capture: { label: "Capture", tools: "NINA \u00b7 Voyager \u00b7 APT" },
-            process: { label: "Process", tools: "PixInsight \u00b7 APP \u00b7 Siril" },
+            process: { label: "Process", tools: "PixInsight · APP" },
             intelligence: { label: "Data Intelligence" }
         },
         why: {
@@ -654,7 +654,7 @@ const translations = {
                 },
                 gallery: {
                     title: "Galerie & Dateibrowser",
-                    description: "100.000+ Aufnahmen mit virtuellem Scrollen durchsuchen, 6-stufiger Drill-Down, intelligente Filter nach Qualit\u00e4t, Equipment und Mondphase."
+                    description: "Durchsuchen Sie große Sammlungen und filtern Sie Aufnahmen nach Qualität, Ausrüstung oder Mondphase."
                 },
                 equipment: {
                     title: "Equipment Manager",
@@ -665,7 +665,7 @@ const translations = {
                     description: "Session-Statistiken, Belichtungsstunden nach Ziel und Filter, Equipment-Leistungsbaselines und Qualit\u00e4tsverteilungsanalyse."
                 },
                 planning: {
-                    title: "Session Planner V2",
+                    title: "Aufnahmeplaner",
                     description: "Equipment-bewusste Zielempfehlungen basierend auf Ihrer Optik, Standort, Jahreszeit und Himmelsbedingungen. 5-Stufen-Projekt-Pipeline mit Smart Plan Bewertung und Mondanalyse."
                 },
                 catalogue: {
@@ -710,7 +710,7 @@ const translations = {
                 },
                 loupe: {
                     title: "Inspect-Lupe",
-                    description: "Begutachten Sie jedes Sub bei 1:1 mit einer Lupe. Live FWHM, HFR, Exzentrizit\u00e4t, SNR und PixInsight-konforme PSF-Metriken, plus RGB-Pixelwerte und Histogramm \u2014 ohne die Galerie zu verlassen."
+                    description: "Prüfen Sie Sterne direkt in der Galerie bei 1:1. Bewegen Sie den Mauszeiger über die Aufnahme, um Sterngröße, Sternform, RGB-Werte und Histogramm zu sehen."
                 },
                 backfocus: {
                     title: "Backfocus Manager",
@@ -744,10 +744,10 @@ const translations = {
             },
             loupe: {
                 title: "Jedes Frame begutachten mit der Inspect-Lupe",
-                description: "Eine Lupe für Ihre Subs. Fahren Sie über das Frame, um Sterne bei 1:1 zu inspizieren, live Qualitäts-, PSF- und PixInsight-konforme Metriken abzulesen und das Histogramm zu prüfen — alles ohne die Galerie zu verlassen.",
+                description: "Vergleichen Sie mit der Lupe die Sterne in der Bildmitte und in den Ecken. Messwerte und Histogramm sehen Sie direkt in der Galerie.",
                 points: [
                     "Live FWHM, HFR, Exzentrizität und SNR, während Sie über das Frame fahren",
-                    "PixInsight-konforme Metriken (PSFSNR / PSFSW) nebeneinander",
+                    "PSFSNR- und PSFSW-Schätzwerte nebeneinander ansehen",
                     "RGB-Pixelwerte und ein RGB-Histogramm mit Log- und Perzentil-Umschaltung",
                     "Fit-, 1:1- und WCS-Inspektionsmodi für schnelle Triage"
                 ]
@@ -812,9 +812,9 @@ const translations = {
             subtitle: "Leistungsstarke Werkzeuge für ambitionierte Astrofotografen",
             gallery: {
                 title: "Galerie & Dateibrowser",
-                description: "Durchstöbern Sie Ihre gesamte Astrofotografie-Sammlung mit blitzschnellem virtuellem Scrollen. 6-stufiger Drill-Down von Katalogen zu einzelnen Dateien, intelligente Filter nach Qualität, Equipment, Mondphase und mehr.",
+                description: "Navigieren Sie vom Katalog bis zur einzelnen Aufnahme. Filtern Sie nach Ausrüstung oder Aufnahmenacht.",
                 points: [
-                    "Virtuelles Scrollen für 100.000+ Bilder ohne Verzögerung",
+                    "Durch Vorschaubilder in großen Bibliotheken blättern",
                     "Intelligente Filter mit hierarchischen Kategorien",
                     "AstroBin Veröffentlichungs-Badges auf Zielkarten",
                     "Qualitäts-, Kalibrations- und Filter-Badges auf einen Blick"
@@ -843,11 +843,11 @@ const translations = {
             },
             quality: {
                 title: "Qualitätsanalyse",
-                description: "Misst 32+ Qualitätsmetriken pro Aufnahme mit Moffat 7-Parameter PSF-Fitting und 3-Phasen Ausreißer-Entfernung. V4-Scorer mit fataler Defekt-Vorprüfung erkennt Nebel, Wolken und Defokussierung vor der Bewertung.",
+                description: "Vergleichen Sie Ihre Aufnahmen vor dem Stacken. Prüfen Sie Sterngröße, Sternform und Signal sowie Aufnahmen mit Hinweisen auf Wolken oder Fokusprobleme.",
                 points: [
-                    "Innerhalb von 1,5% der PixInsight SubframeSelector Genauigkeit",
-                    "10 automatische Defektdetektoren (Nebel, Nachführfehler, Gradienten, Tilt, Koma)",
-                    "9 Qualitätsmultiplikatoren mit adaptiven Equipment-spezifischen Basislinien",
+                    "FWHM, HFR und Exzentrizität verschiedener Aufnahmen vergleichen",
+                    "Bewertungen und Warnungen gemeinsam prüfen",
+                    "Mehrere Aufnahmen in einem Durchgang analysieren",
                     "Sensor-Heatmaps mit FWHM, SNR und Aberrationen über das Feld"
                 ]
             },
@@ -863,7 +863,7 @@ const translations = {
                 ]
             },
             planner: {
-                title: "Session Planner V2",
+                title: "Aufnahmeplaner",
                 description: "Empfiehlt geeignete Ziele basierend auf Ihren Equipment-Fähigkeiten, Beobachtungsstandort, Jahreszeit und Himmelsbedingungen. 5-Stufen-Projekt-Pipeline mit Smart Plan Bewertung.",
                 points: [
                     "Equipment-bewusste Eignungsbewertung: Abgleich von Zielen mit Brennweite, Sensor und Gesichtsfeld",
@@ -906,7 +906,7 @@ const translations = {
             },
             stacking: {
                 title: "Stacking Advisor",
-                description: "PixInsight-kompatible Frame-Auswahl mit Winsorized Sigma Clipping bei Schwellenwert 2,2. AutoIntegrate Kombinations-Empfehlung wählt die optimale Palette aus 11 Optionen basierend auf Ihren Filtern und dem Objekttyp.",
+                description: "Vergleichen Sie die Qualität und Anzahl der Aufnahmen pro Filter. Prüfen Sie vor dem Export nach AutoIntegrate die Farbpalette, die zu Ihren Filtern und Ihrem Aufnahmeziel vorgeschlagen wird.",
                 points: [
                     "Intelligente Paletten-Auswahl: SHO, HOO, LRGB, Dynamic SHO und mehr",
                     "Frame-Qualitätsstufen: Exzellent, Gut, Schlecht mit Filter-Balance",
@@ -929,12 +929,12 @@ const translations = {
         // Imaging Intelligence Section
         ml: {
             title: "Bild-Intelligenz",
-            subtitle: "40 Muster in 9 Kategorien -- Entdecken Sie, was Ihre Daten verraten",
+            subtitle: "Was zeichnet Ihre besten Aufnahmenächte aus?",
             dashboard: {
                 title: "Bild-Intelligenz Dashboard",
-                description: "40 Muster in den Kategorien Saisonalität, Mond, Equipment, Fokus, Temperatur, Atmosphäre, Optik und Optimierung. Jedes Muster enthält Konfidenzwerte und umsetzbare Empfehlungen.",
+                description: "Vergleichen Sie Ihre Aufnahmenächte und prüfen Sie, wie Mondlicht, Temperatur und Ausrüstung Ihre Bilder beeinflussen. Sehen Sie sich die Messwerte an, bevor Sie Ihren Aufbau ändern.",
                 points: [
-                    "40 Muster aus IHRER Aufnahmehistorie erkannt",
+                    "Wiederkehrende Muster in Ihren Aufnahmen erkennen",
                     "Konfidenz-bewertete Erkenntnisse mit konkreten Maßnahmen",
                     "KI-gestützte Zusammenfassungen via GPT-4o oder Claude"
                 ]
@@ -1092,7 +1092,7 @@ const translations = {
             title: "Arbeitet mit deinem bestehenden Workflow",
             subtitle: "AstroIndexer erg\u00e4nzt die Tools, die du bereits nutzt",
             capture: { label: "Aufnahme", tools: "NINA \u00b7 Voyager \u00b7 APT" },
-            process: { label: "Verarbeitung", tools: "PixInsight \u00b7 APP \u00b7 Siril" },
+            process: { label: "Verarbeitung", tools: "PixInsight · APP" },
             intelligence: { label: "Daten-Intelligenz" }
         },
         why: {
@@ -1263,7 +1263,7 @@ const translations = {
                 },
                 gallery: {
                     title: "Galer\u00eda y Explorador",
-                    description: "Explore 100.000+ frames con scroll virtual, navegaci\u00f3n de 6 niveles, filtros inteligentes por calidad, equipo y fase lunar."
+                    description: "Explora colecciones grandes y filtra las tomas por calidad, equipo o fase lunar."
                 },
                 equipment: {
                     title: "Gestor de Equipos",
@@ -1274,7 +1274,7 @@ const translations = {
                     description: "Estad\u00edsticas de sesi\u00f3n, totales de exposici\u00f3n por objetivo y filtro, l\u00edneas base de rendimiento de equipo y an\u00e1lisis de distribuci\u00f3n de calidad."
                 },
                 planning: {
-                    title: "Session Planner V2",
+                    title: "Planificador de sesiones",
                     description: "Recomendaciones de objetivos basadas en su equipo, ubicaci\u00f3n, \u00e9poca del a\u00f1o y condiciones del cielo. Pipeline de proyectos de 5 estados con puntuaci\u00f3n Smart Plan y an\u00e1lisis lunar."
                 },
                 catalogue: {
@@ -1319,7 +1319,7 @@ const translations = {
                 },
                 loupe: {
                     title: "Lupa de Inspecci\u00f3n",
-                    description: "Examina cualquier sub a 1:1 con una lupa. FWHM, HFR, excentricidad, SNR y m\u00e9tricas PSF equivalentes a PixInsight en vivo, adem\u00e1s de lectura RGB por p\u00edxel e histograma \u2014 sin salir de la galer\u00eda."
+                    description: "Examina las estrellas a escala 1:1 en la galería. Mueve el cursor por la toma para ver el tamaño y la forma de las estrellas, los valores RGB y el histograma."
                 },
                 backfocus: {
                     title: "Gestor de Backfocus",
@@ -1353,10 +1353,10 @@ const translations = {
             },
             loupe: {
                 title: "Examina Cualquier Frame con la Lupa de Inspección",
-                description: "Una lupa para tus subs. Muévete sobre el frame para inspeccionar estrellas a 1:1, leer en vivo métricas de calidad, PSF y equivalentes a PixInsight, y revisar el histograma — todo sin salir de la galería.",
+                description: "Desplaza la lupa por la toma para comparar las estrellas del centro y las esquinas. Consulta las mediciones y el histograma sin salir de la galería.",
                 points: [
                     "FWHM, HFR, excentricidad y SNR en vivo mientras te mueves por el frame",
-                    "Métricas equivalentes a PixInsight (PSFSNR / PSFSW) una al lado de la otra",
+                    "Consulta las estimaciones de PSFSNR y PSFSW una junto a la otra",
                     "Lectura RGB por píxel e histograma RGB con conmutadores de log y percentil",
                     "Modos de inspección Ajustar, 1:1 y WCS para un triaje rápido"
                 ]
@@ -1421,9 +1421,9 @@ const translations = {
             subtitle: "Herramientas potentes diseñadas para astrofotógrafos serios",
             gallery: {
                 title: "Galería y Explorador de Archivos",
-                description: "Explore toda su colección de astrofotografía con desplazamiento virtual ultrarrápido. Navegación de 6 niveles desde catálogos hasta archivos individuales, filtros inteligentes por calidad, equipo, fase lunar y más.",
+                description: "Navega desde un catálogo hasta una toma concreta. Filtra los resultados por equipo o por noche de captura.",
                 points: [
-                    "Desplazamiento virtual para 100.000+ imágenes sin retardo",
+                    "Recorre las miniaturas de bibliotecas grandes",
                     "Filtros inteligentes con categorías jerárquicas",
                     "Insignias de publicación AstroBin en tarjetas de objetivos",
                     "Insignias de calidad, calibración y filtro de un vistazo"
@@ -1451,12 +1451,12 @@ const translations = {
                 ]
             },
             quality: {
-                title: "Análisis de Calidad",
-                description: "Mide 32+ métricas de calidad por frame con ajuste PSF Moffat de 7 parámetros y eliminación de valores atípicos en 3 fases. Evaluador V4 con pre-filtro de defectos fatales detecta niebla, nubes y desenfoque antes de puntuar.",
+                title: "Análisis de calidad",
+                description: "Compara las tomas antes de apilarlas. Comprueba el tamaño y la forma de las estrellas y la intensidad de la señal. Revisa las tomas marcadas por posibles nubes o problemas de enfoque.",
                 points: [
-                    "Precisión del 1,5% respecto a PixInsight SubframeSelector",
-                    "10 detectores automáticos de defectos (niebla, trazos, gradientes, tilt, coma)",
-                    "9 multiplicadores de calidad con líneas base adaptativas por equipo",
+                    "Compara la FWHM, el HFR y la excentricidad entre tomas",
+                    "Consulta las puntuaciones de calidad junto con los avisos",
+                    "Analiza varias tomas en una sola operación",
                     "Mapas de calor del sensor mostrando FWHM, SNR y aberraciones"
                 ]
             },
@@ -1472,7 +1472,7 @@ const translations = {
                 ]
             },
             planner: {
-                title: "Session Planner V2",
+                title: "Planificador de sesiones",
                 description: "Recomienda objetivos adecuados según las capacidades de su equipo, ubicación de observación, época del año y condiciones del cielo. Pipeline de 5 estados con puntuación Smart Plan.",
                 points: [
                     "Puntuación de idoneidad por equipo: coincidencia de objetivos con distancia focal, sensor y campo de visión",
@@ -1515,7 +1515,7 @@ const translations = {
             },
             stacking: {
                 title: "Asesor de Apilado",
-                description: "Selección de frames compatible con PixInsight con Winsorized Sigma Clipping a umbral 2,2. El Recomendador de Combinación AutoIntegrate selecciona la paleta óptima de 11 opciones según sus filtros y tipo de objeto.",
+                description: "Compara la calidad y el número de tomas de cada filtro. Antes de exportar a AutoIntegrate, revisa la paleta de colores recomendada para tus filtros y el objeto elegido.",
                 points: [
                     "Selección inteligente de paleta: SHO, HOO, LRGB, Dynamic SHO y más",
                     "Niveles de calidad: Excelente, Bueno, Pobre con balance por filtro",
@@ -1538,12 +1538,12 @@ const translations = {
         // Imaging Intelligence Section
         ml: {
             title: "Inteligencia de Imagen",
-            subtitle: "40 Patrones en 9 Categorías -- Descubra lo que Revelan sus Datos",
+            subtitle: "¿Qué tienen en común tus mejores noches de captura?",
             dashboard: {
                 title: "Panel de Inteligencia de Imagen",
-                description: "40 patrones en categorías estacionales, lunares, de equipo, enfoque, térmicas, atmosféricas, ópticas y de optimización. Cada patrón incluye puntuaciones de confianza y recomendaciones accionables.",
+                description: "Compara sesiones para ver cómo influyen la luz de la Luna, la temperatura y el equipo en tus imágenes. Revisa las mediciones de cada resultado antes de cambiar la configuración.",
                 points: [
-                    "40 patrones descubiertos de SU historial de imágenes",
+                    "Identifica patrones recurrentes en tu historial de capturas",
                     "Insights con puntuación de confianza y acciones específicas",
                     "Resúmenes generados por IA vía GPT-4o o Claude"
                 ]
@@ -1701,7 +1701,7 @@ const translations = {
             title: "Funciona con tu flujo de trabajo actual",
             subtitle: "AstroIndexer complementa las herramientas que ya usas",
             capture: { label: "Captura", tools: "NINA \u00b7 Voyager \u00b7 APT" },
-            process: { label: "Procesamiento", tools: "PixInsight \u00b7 APP \u00b7 Siril" },
+            process: { label: "Procesamiento", tools: "PixInsight · APP" },
             intelligence: { label: "Inteligencia de datos" }
         },
         why: {

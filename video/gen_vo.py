@@ -29,8 +29,8 @@ FPS = 30
 SEGMENTS = [
     ("intro",       "AstroIndexer 1.0, Release Candidate 1, is here — the biggest step yet toward the full release.", 0.4, 0.55),
     ("platesolver", "AstroIndexer now includes its own plate solver — native solving with full distortion data, and no external tools to install. Eighteen point six percent faster than ASTAP.", 0.3, 0.5),
-    ("loupe",       "The new Inspect Loupe examines any sub at full resolution, with live quality metrics that match PixInsight — right in your gallery.", 0.3, 0.5),
-    ("stacking",    "Stacking is now a single click. AstroIndexer sorts your frames by quality, and hands the best of them to PixInsight or Siril, automatically.", 0.3, 0.5),
+    ("loupe",       "Move the Inspect Loupe across a frame to check star shape and sharpness at full resolution, right in the gallery.", 0.3, 0.5),
+    ("stacking",    "AstroIndexer groups your frames by quality. Check the exposure time for each filter, then choose the frames for your stack.", 0.3, 0.5),
     ("detector",    "The new Object Detector identifies every catalogued object in a solved frame, and cross-matches them against professional sky surveys.", 0.3, 0.5),
     ("backfocus",   "And the expanded Backfocus Manager draws your imaging train to scale, and finds the exact spacer for every sensor.", 0.3, 0.5),
     ("mobile",      "Your library travels with you, too, with new companion apps for iOS and Android — catalogue and pipeline status always in reach.", 0.3, 0.5),

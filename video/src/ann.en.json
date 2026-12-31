@@ -28,12 +28,12 @@
     "loupe": {
       "kicker": "New",
       "title": "The Inspect Loupe",
-      "body": "Pixel-peep any sub at 1:1 with live FWHM, HFR and PixInsight-parity metrics — without ever leaving the gallery."
+      "body": "Inspect stars at 1:1 in the gallery. See FWHM, HFR and star shape as you move across a frame."
     },
     "stacking": {
       "kicker": "New",
       "title": "One-click stacking",
-      "body": "QA-sorted frames handed straight to PixInsight AutoIntegrate or Siril — ready-made for OSC, broadband and narrowband."
+      "body": "Choose frames by quality and filter coverage. Use presets for one-shot colour, broadband and narrowband images."
     },
     "detector": {
       "kicker": "New",

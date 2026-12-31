@@ -91,13 +91,13 @@
                     </summary>
                     <div class="faq-answer">
                         <div data-lang-content="en">
-                            <p>AstroIndexer is a comprehensive astrophotography management and analysis application. It indexes your FITS and XISF files, measures quality metrics (FWHM, HFR, SNR, eccentricity) with PixInsight-grade accuracy, discovers patterns with 6 Imaging Intelligence modules, and helps you plan imaging sessions with a full-lifecycle planner.</p>
+                            <p>AstroIndexer helps you organize your FITS and XISF files, compare the quality of your exposures and plan future sessions. Imaging Intelligence shows how conditions and equipment affect your results.</p>
                         </div>
                         <div data-lang-content="de" style="display:none">
-                            <p>AstroIndexer ist eine umfassende Anwendung zur Verwaltung und Analyse von Astrofotografie. Sie indexiert Ihre FITS- und XISF-Dateien, misst Qualitätsmetriken (FWHM, HFR, SNR, Exzentrizität) mit PixInsight-Genauigkeit, erkennt Muster mit 6 Bild-Intelligenz-Modulen und hilft Ihnen mit einem Planer über den gesamten Lebenszyklus bei der Planung Ihrer Aufnahmesessions.</p>
+                            <p>Mit AstroIndexer können Sie Ihre FITS- und XISF-Dateien organisieren, die Qualität Ihrer Aufnahmen vergleichen und weitere Aufnahmenächte planen. Imaging Intelligence zeigt, wie sich die Bedingungen und Ihre Ausrüstung auf die Ergebnisse auswirken.</p>
                         </div>
                         <div data-lang-content="es" style="display:none">
-                            <p>AstroIndexer es una aplicación integral de gestión y análisis de astrofotografía. Indexa tus archivos FITS y XISF, mide métricas de calidad (FWHM, HFR, SNR, excentricidad) con precisión equivalente a PixInsight, detecta patrones con 6 módulos de Inteligencia de Imagen y te ayuda a planificar tus sesiones de captura con un planificador de ciclo de vida completo.</p>
+                            <p>AstroIndexer te ayuda a organizar tus archivos FITS y XISF, comparar la calidad de las tomas y planificar futuras sesiones. Imaging Intelligence te muestra cómo influyen las condiciones y el equipo en los resultados.</p>
                         </div>
                     </div>
                 </details>
@@ -258,7 +258,7 @@
                                 <li><strong>macOS:</strong> <code>~/Library/Application Support/AstroIndexer/</code></li>
                                 <li><strong>Linux:</strong> <code>~/.local/share/AstroIndexer/</code></li>
                             </ul>
-                            <p>The database (<code>astro_indexer.db</code>), thumbnails, and configuration are stored in this directory. On Windows, the installer lets you choose a custom data location.</p>
+                            <p>The database, thumbnails, and configuration are stored in this directory. On Windows, the installer lets you choose a custom data location.</p>
                         </div>
                         <div data-lang-content="de" style="display:none">
                             <ul>
@@ -266,7 +266,7 @@
                                 <li><strong>macOS:</strong> <code>~/Library/Application Support/AstroIndexer/</code></li>
                                 <li><strong>Linux:</strong> <code>~/.local/share/AstroIndexer/</code></li>
                             </ul>
-                            <p>Die Datenbank (<code>astro_indexer.db</code>), Thumbnails und Konfiguration werden in diesem Verzeichnis gespeichert. Unter Windows können Sie im Installer einen benutzerdefinierten Datenort wählen.</p>
+                            <p>Die Datenbank, Thumbnails und Konfiguration werden in diesem Verzeichnis gespeichert. Unter Windows können Sie im Installer einen benutzerdefinierten Datenort wählen.</p>
                         </div>
                         <div data-lang-content="es" style="display:none">
                             <ul>
@@ -274,7 +274,7 @@
                                 <li><strong>macOS:</strong> <code>~/Library/Application Support/AstroIndexer/</code></li>
                                 <li><strong>Linux:</strong> <code>~/.local/share/AstroIndexer/</code></li>
                             </ul>
-                            <p>La base de datos (<code>astro_indexer.db</code>), las miniaturas y la configuración se guardan en este directorio. En Windows, el instalador permite elegir una ubicación de datos personalizada.</p>
+                            <p>La base de datos, las miniaturas y la configuración se guardan en este directorio. En Windows, el instalador permite elegir una ubicación de datos personalizada.</p>
                         </div>
                     </div>
                 </details>
@@ -389,19 +389,19 @@
 
                 <details class="faq-item">
                     <summary>
-                        <span data-lang-content="en">How does AstroIndexer compare to PixInsight SubframeSelector?</span>
-                        <span data-lang-content="de" style="display:none">Wie schneidet AstroIndexer im Vergleich zu PixInsight SubframeSelector ab?</span>
-                        <span data-lang-content="es" style="display:none">¿Cómo se compara AstroIndexer con PixInsight SubframeSelector?</span>
+                        <span data-lang-content="en">Can I review a whole batch of exposures at once?</span>
+                        <span data-lang-content="de" style="display:none">Kann ich mehrere Aufnahmen gleichzeitig beurteilen?</span>
+                        <span data-lang-content="es" style="display:none">¿Puedo revisar varias tomas a la vez?</span>
                     </summary>
                     <div class="faq-answer">
                         <div data-lang-content="en">
-                            <p>AstroIndexer's Quality Analysis uses Moffat PSF fitting and produces FWHM, HFR, eccentricity, and SNR measurements that are within ~5% of PixInsight SubframeSelector values. It processes frames in batch automatically, whereas SubframeSelector requires manual setup per session.</p>
+                            <p>Yes. Run Quality Analysis on a set of exposures, then compare star size, shape and signal across the frames. Check the warnings before choosing which frames to stack.</p>
                         </div>
                         <div data-lang-content="de" style="display:none">
-                            <p>Die Qualitätsanalyse von AstroIndexer nutzt Moffat-PSF-Fitting und liefert FWHM-, HFR-, Exzentrizitäts- und SNR-Messungen, die innerhalb von ~5% der Werte von PixInsight SubframeSelector liegen. Sie verarbeitet Frames automatisch im Stapel, während SubframeSelector eine manuelle Einrichtung pro Session erfordert.</p>
+                            <p>Ja. Führen Sie die Qualitätsanalyse für mehrere Aufnahmen aus und vergleichen Sie Sterngröße, Sternform und Signal. Prüfen Sie die Warnungen, bevor Sie die Aufnahmen für den Stack auswählen.</p>
                         </div>
                         <div data-lang-content="es" style="display:none">
-                            <p>El análisis de calidad de AstroIndexer usa ajuste de PSF de Moffat y produce medidas de FWHM, HFR, excentricidad y SNR que están dentro de ~5% de los valores de PixInsight SubframeSelector. Procesa los frames por lotes automáticamente, mientras que SubframeSelector requiere configuración manual por sesión.</p>
+                            <p>Sí. Ejecuta el análisis de calidad en un grupo de tomas y compara el tamaño y la forma de las estrellas y la intensidad de la señal. Revisa los avisos antes de elegir las tomas que vas a apilar.</p>
                         </div>
                     </div>
                 </details>
@@ -624,13 +624,13 @@
                     </summary>
                     <div class="faq-answer">
                         <div data-lang-content="en">
-                            <p>AstroIndexer is compatible with any software that writes standard FITS headers. Tested with N.I.N.A, SGPro, APT, Voyager, Seestar S50, ASIair, Siril, and PixInsight. CSV export lets you use data in Excel, Google Sheets, or any analysis tool.</p>
+                            <p>AstroIndexer is compatible with any software that writes standard FITS headers. Tested with N.I.N.A, SGPro, APT, Voyager, Seestar S50, ASIair, and PixInsight. CSV export lets you use data in Excel, Google Sheets, or any analysis tool.</p>
                         </div>
                         <div data-lang-content="de" style="display:none">
-                            <p>AstroIndexer ist mit jeder Software kompatibel, die Standard-FITS-Header schreibt. Getestet mit N.I.N.A, SGPro, APT, Voyager, Seestar S50, ASIair, Siril und PixInsight. Der CSV-Export ermöglicht die Nutzung der Daten in Excel, Google Sheets oder jedem Analysewerkzeug.</p>
+                            <p>AstroIndexer ist mit jeder Software kompatibel, die Standard-FITS-Header schreibt. Getestet mit N.I.N.A, SGPro, APT, Voyager, Seestar S50, ASIair und PixInsight. Der CSV-Export ermöglicht die Nutzung der Daten in Excel, Google Sheets oder jedem Analysewerkzeug.</p>
                         </div>
                         <div data-lang-content="es" style="display:none">
-                            <p>AstroIndexer es compatible con cualquier software que escriba cabeceras FITS estándar. Probado con N.I.N.A, SGPro, APT, Voyager, Seestar S50, ASIair, Siril y PixInsight. La exportación a CSV te permite usar los datos en Excel, Google Sheets o cualquier herramienta de análisis.</p>
+                            <p>AstroIndexer es compatible con cualquier software que escriba cabeceras FITS estándar. Probado con N.I.N.A, SGPro, APT, Voyager, Seestar S50, ASIair y PixInsight. La exportación a CSV te permite usar los datos en Excel, Google Sheets o cualquier herramienta de análisis.</p>
                         </div>
                     </div>
                 </details>
@@ -944,7 +944,7 @@
         </div>
     </footer>
 
-    <script src="js/languages.js"></script>
+    <script src="js/languages.js?v=copy-20261231"></script>
     <script>
         // FAQ accordion - allow multiple open
         // (native <details> handles this automatically)

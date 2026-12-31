@@ -21,7 +21,7 @@
     {
       "id": "loupe",
       "audio": "vo/loupe.mp3",
-      "text": "The new Inspect Loupe examines any sub at full resolution, with live quality metrics that match PixInsight \u2014 right in your gallery.",
+      "text": "Move the Inspect Loupe across a frame to check star shape and sharpness at full resolution, right in the gallery.",
       "durSec": 8.98,
       "beatFrames": 293,
       "audioStartFrame": 9
@@ -29,7 +29,7 @@
     {
       "id": "stacking",
       "audio": "vo/stacking.mp3",
-      "text": "Stacking is now a single click. AstroIndexer sorts your frames by quality, and hands the best of them to PixInsight or Siril, automatically.",
+      "text": "AstroIndexer groups your frames by quality. Check the exposure time for each filter, then choose the frames for your stack.",
       "durSec": 10.82,
       "beatFrames": 349,
       "audioStartFrame": 9
