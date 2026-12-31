@@ -12,6 +12,8 @@ const MAX_EMAIL_LENGTH = 254;
 const MAX_SUBJECT_LENGTH = 120;
 const MAX_MESSAGE_LENGTH = 4000;
 const TRIAL_SUBJECT = "Free Trial Request";
+const FEEDBACK_KIND = "trial-feedback-v1";
+const MAX_FEEDBACK_LENGTH = 800;
 
 export async function OPTIONS(request) {
     const origin = request.headers.get("Origin") || "";
@@ -47,11 +49,14 @@ export async function POST(request) {
         return jsonResponse({ ok: false, error: "Invalid JSON body." }, 400, origin);
     }
 
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        return jsonResponse({ ok: false, error: "Expected a JSON object." }, 400, origin);
+    }
     if (typeof payload.website === "string" && payload.website.trim() !== "") {
         return jsonResponse({ ok: true }, 202, origin);
     }
 
-    const normalized = normalizePayload(payload);
+    const normalized = Object.hasOwn(payload, "kind") ? normalizeFeedback(payload) : normalizePayload(payload);
     if (normalized.error) {
         return jsonResponse({ ok: false, error: normalized.error }, 400, origin);
     }
@@ -66,7 +71,11 @@ export async function POST(request) {
         await sendContactEmail(normalized.value, smtpPass);
         return jsonResponse({ ok: true }, 200, origin);
     } catch (error) {
-        console.error("Contact form SMTP delivery failed.", error);
+        if (payload.kind === FEEDBACK_KIND) {
+            console.error("Trial feedback delivery failed.");
+        } else {
+            console.error("Contact form SMTP delivery failed.", error);
+        }
         return jsonResponse({ ok: false, error: "Unable to send message right now." }, 502, origin);
     }
 }
@@ -89,6 +98,21 @@ function sendContactEmail(payload, smtpPass) {
         },
     });
 
+    if (payload.kind === FEEDBACK_KIND) {
+        // Keep anonymous feedback separate from signed website trial requests.
+        return transporter.sendMail({
+            from,
+            to,
+            subject: "AstroIndexer: Trial feedback",
+            text: [
+                `Submitted: ${submittedAt}`,
+                `Tried on own images: ${payload.usage}`,
+                `Would consider buying: ${payload.purchase}`,
+                payload.feedback ? `\nWhat helped or got in the way?\n${payload.feedback}` : "",
+            ].join("\n"),
+        });
+    }
+
     return transporter.sendMail({
         from,
         to,
@@ -97,6 +121,18 @@ function sendContactEmail(payload, smtpPass) {
         text: buildTextEmail(payload, submittedAt),
         html: buildHtmlEmail(payload, submittedAt),
     });
+}
+
+function normalizeFeedback(payload) {
+    const { kind, usage, purchase, feedback = "", website } = payload;
+    const fields = ["kind", "usage", "purchase", "feedback", "website"];
+    if (kind !== FEEDBACK_KIND || Object.keys(payload).some(key => !fields.includes(key)) ||
+        website !== "" || !["Yes", "A little", "No"].includes(usage) ||
+        !["Yes", "Maybe", "No"].includes(purchase) ||
+        typeof feedback !== "string" || feedback.length > MAX_FEEDBACK_LENGTH) {
+        return { error: "Invalid trial feedback." };
+    }
+    return { value: { kind, usage, purchase, feedback: cleanMultilineText(feedback, MAX_FEEDBACK_LENGTH) } };
 }
 
 function normalizePayload(payload) {

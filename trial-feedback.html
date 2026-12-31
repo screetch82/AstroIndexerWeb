@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Trial feedback | AstroIndexer</title>
+    <style>
+        * { box-sizing: border-box }
+        body {
+            margin: 0; background: #0a101c; color: #f7f3e8;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main { width: min(100% - 40px, 600px); margin: clamp(24px, 6vh, 68px) auto }
+        a { color: #88ded8; text-underline-offset: 3px }
+        header { position: relative; padding-right: 100px; margin-bottom: 30px }
+        .brand { display: inline-flex; gap: 8px; align-items: center; color: #edc675;
+                 font: bold 1.25rem Georgia, serif; text-decoration: none }
+        h1, h2 { font: bold clamp(1.9rem, 5vw, 2.45rem)/1.15 Georgia, serif;
+                 margin: 16px 0 8px; text-wrap: balance }
+        p { margin: 0; color: #b7c3d6 }
+        svg { position: absolute; top: 0; right: 0; width: 95px; pointer-events: none }
+        fieldset { border: none; min-width: 0; padding: 0 }
+        fieldset, .comment { display: block; margin: 0 0 24px }
+        legend, .comment { font-weight: 600; padding: 0 }
+        .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px }
+        .options label, textarea {
+            background: #111d31; border: 1px solid #485b77; border-radius: 8px;
+            padding: 12px; color: inherit;
+        }
+        .options label {
+            display: flex; align-items: center; justify-content: center;
+            gap: 9px; cursor: pointer; min-height: 48px;
+        }
+        .options label:hover { border-color: #88ded8 }
+        .options label:has(:checked) { background: #143638; border-color: #72d6cc }
+        input[type=radio] { margin: 0; width: 17px; height: 17px; accent-color: #54cbc0; color-scheme: dark }
+        :focus-visible { outline: 3px solid #edc675; outline-offset: 3px }
+        .comment span { color: #b7c3d6; font-size: .9rem; font-weight: normal }
+        textarea { display: block; width: 100%; font: 1rem/1.4 system-ui, sans-serif;
+                   margin-top: 10px; resize: vertical }
+        textarea::placeholder { color: #9daec6 }
+        button { border: 0; border-radius: 8px; background: #edc675; color: #101b30;
+                 font: 650 1rem/1.3 system-ui, sans-serif; padding: 14px 26px; cursor: pointer }
+        button:hover { background: #fada99 }
+        button:disabled { opacity: .7; cursor: wait }
+        #error:not(:empty), noscript { color: #ffb5a8; margin-top: 12px }
+        .privacy, footer { font-size: .89rem; line-height: 1.6 }
+        .privacy { margin-bottom: 18px }
+        footer { display: flex; gap: 20px; border-top: 1px solid #2c394e;
+                 margin-top: 28px; padding-top: 16px }
+        footer a { color: #b7c3d6 }
+        @media (max-width: 540px) {
+            header { padding: 0 }
+            svg { display: none }
+            .options { gap: 6px }
+            .options label { padding: 10px 2px; gap: 5px; font-size: .94rem }
+            button { width: 100% }
+        }
+    </style>
+    <script defer src="js/trial-feedback.js"></script>
+</head>
+<body>
+<main>
+    <header>
+        <a class="brand" href="/"><span aria-hidden="true">✦</span> AstroIndexer</a>
+        <svg viewBox="0 0 100 132" fill="#edc675" aria-hidden="true">
+            <path d="M12 13 53 24 83 19 67 65 88 121 18 105 40 77Z M40 77 54 71 67 65"
+                  fill="none" stroke="#667d99"/>
+            <circle cx="12" cy="13" r="4.3"/><circle cx="53" cy="24" r="1.8"/>
+            <circle cx="83" cy="19" r="3" fill="#cee7ff"/>
+            <circle cx="40" cy="77" r="2.8"/><circle cx="54" cy="71" r="3"/>
+            <circle cx="67" cy="65" r="2.5"/><circle cx="18" cy="105" r="3"/>
+            <circle cx="88" cy="121" r="4" fill="#cee7ff"/>
+        </svg>
+        <h1>How did your trial go?</h1>
+        <p>Three questions, about a minute. Even if you never got started, we’d love to know why.</p>
+    </header>
+    <noscript>Enable JavaScript to send your feedback.</noscript>
+    <form id="survey" method="post" hidden>
+        <fieldset>
+            <legend>Did you get to try AstroIndexer on your images?</legend>
+            <div class="options">
+                <label><input type="radio" name="usage" value="Yes" required> Yes</label>
+                <label><input type="radio" name="usage" value="A little" required> A little</label>
+                <label><input type="radio" name="usage" value="No" required> No</label>
+            </div>
+        </fieldset>
+        <label class="comment">What helped you most, or what got in the way? <span>(optional)</span>
+            <textarea name="feedback" rows="3" maxlength="800" placeholder="A few words are plenty."></textarea>
+        </label>
+        <fieldset>
+            <legend>Would you consider buying AstroIndexer?</legend>
+            <div class="options">
+                <label><input type="radio" name="purchase" value="Yes" required> Yes</label>
+                <label><input type="radio" name="purchase" value="Maybe" required> Maybe</label>
+                <label><input type="radio" name="purchase" value="No" required> No</label>
+            </div>
+        </fieldset>
+        <input type="text" name="website" autocomplete="off" tabindex="-1" hidden>
+        <p class="privacy">Your answers go to the AstroIndexer support team. Please leave out names, email addresses and license keys.</p>
+        <button type="submit">Send feedback</button>
+        <p id="error" role="alert"></p>
+    </form>
+    <section id="thanks" hidden tabindex="-1">
+        <h2>Thanks for sharing.</h2>
+        <p>We’ve received your feedback. Clear skies!</p>
+    </section>
+    <footer><a href="/datenschutz.html">Privacy policy</a><a href="/impressum.html">Imprint</a></footer>
+</main>
+</body>
+</html>
