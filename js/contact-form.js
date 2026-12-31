@@ -24,22 +24,44 @@
         "https://astro-indexer-web.vercel.app/api/contact"
     ];
 
-    // Modal markup, injected once into <body> on load. Kept identical to the
-    // original inline version from index.html so styling/behavior is unchanged.
+    var TRIAL_SUBJECT = "Free Trial Request";
+    var FOLLOWUP_COPY = {
+        en: {
+            choice: "Email me once when my 14-day trial ends with a short questionnaire and an invitation to buy AstroIndexer.",
+            help: "Optional. You can withdraw before then by emailing support from your trial address.",
+            withdraw: "Email support",
+            privacy: "Privacy policy"
+        },
+        de: {
+            choice: "Ich möchte nach dem 14-tägigen Test einmalig eine E-Mail mit einer kurzen Umfrage und einer Einladung zum Kauf von AstroIndexer erhalten.",
+            help: "Freiwillig. Sie können bis dahin per E-Mail von Ihrer Testadresse an den Support widerrufen.",
+            withdraw: "Support kontaktieren",
+            privacy: "Datenschutz"
+        },
+        es: {
+            choice: "Quiero recibir un solo correo al terminar mi prueba de 14 días con una breve encuesta y una invitación a comprar AstroIndexer.",
+            help: "Opcional. Puedes retirar tu consentimiento antes de esa fecha escribiendo a soporte desde la misma dirección.",
+            withdraw: "Escribir a soporte",
+            privacy: "Política de privacidad"
+        }
+    };
+
+    // Modal markup, injected once into <body> on load.
     var MODAL_HTML = [
         '<div id="contactModal" style="',
         '    display: none; position: fixed; inset: 0; z-index: 10000;',
         '    background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);',
         '    align-items: center; justify-content: center; padding: 24px;',
         '">',
-        '    <div style="',
+        '    <div role="dialog" aria-labelledby="contactTitle" style="',
         '        max-width: 480px; width: 100%;',
+        '        max-height: 100%; overflow-y: auto; overscroll-behavior: contain;',
         '        background: linear-gradient(180deg, #121c28, #0f1620);',
         '        border: 1px solid rgba(255,255,255,0.08);',
-        '        border-radius: 16px; padding: 40px 36px;',
+        '        border-radius: 16px; padding: clamp(20px, 5vw, 36px);',
         '        position: relative;',
         '    ">',
-        '        <button onclick="closeContactForm()" style="',
+        '        <button aria-label="Close" onclick="closeContactForm()" style="',
         '            position: absolute; top: 16px; right: 16px;',
         '            background: none; border: none; color: rgba(231,238,248,0.4);',
         '            font-size: 22px; cursor: pointer; line-height: 1;',
@@ -75,6 +97,17 @@
         '                border-radius: 8px; color: #e7eef8; font-size: 14px; outline: none;',
         '                resize: vertical; font-family: inherit;',
         '            " onfocus="this.style.borderColor=\'rgba(73,198,191,0.5)\'" onblur="this.style.borderColor=\'rgba(255,255,255,0.10)\'"></textarea>',
+        '            <div id="cfTrialChoice" hidden style="margin: -8px 0 24px; font-size: 13px; line-height: 1.5;">',
+        '                <label for="cfTrialFollowup" style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">',
+        '                    <input id="cfTrialFollowup" type="checkbox" autocomplete="off" aria-describedby="cfTrialHelp" style="width: 18px; height: 18px; flex: none; margin-top: 1px; accent-color: var(--accent);">',
+        '                    <span id="cfTrialLabel"></span>',
+        '                </label>',
+        '                <div style="margin: 6px 0 0 28px; color: var(--text-secondary);">',
+        '                    <span id="cfTrialHelp"></span>',
+        '                    <a id="cfTrialWithdraw" href="mailto:support@astroindexer.com?subject=Unsubscribe" style="color: var(--accent); text-decoration: underline;"></a> ·',
+        '                    <a id="cfTrialPrivacy" href="/datenschutz.html" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;"></a>',
+        '                </div>',
+        '            </div>',
         '            <p id="contactStatus" aria-live="polite" style="',
         '                min-height: 20px; margin: -8px 0 14px;',
         '                font-size: 13px; line-height: 1.45; color: rgba(231,238,248,0.65);',
@@ -130,6 +163,16 @@
         }
         modal.style.display = "flex";
         title.textContent = subject || "Get in Touch";
+        var choice = document.getElementById("cfTrialChoice");
+        choice.hidden = subject !== TRIAL_SUBJECT;
+        document.getElementById("cfTrialFollowup").checked = false;
+        if (!choice.hidden) {
+            var copy = FOLLOWUP_COPY[document.documentElement.lang] || FOLLOWUP_COPY.en;
+            document.getElementById("cfTrialLabel").textContent = copy.choice;
+            document.getElementById("cfTrialHelp").textContent = copy.help;
+            document.getElementById("cfTrialWithdraw").textContent = copy.withdraw;
+            document.getElementById("cfTrialPrivacy").textContent = copy.privacy;
+        }
         setContactStatus("");
         // Pre-fill the message placeholder with the subject context.
         var msg = document.getElementById("cfMessage");
@@ -149,6 +192,9 @@
         e.preventDefault();
         var form = document.getElementById("contactForm");
         var button = document.getElementById("contactSubmitButton");
+        if (button.disabled) {
+            return;
+        }
         var name = document.getElementById("cfName").value.trim();
         var email = document.getElementById("cfEmail").value.trim();
         var message = document.getElementById("cfMessage").value.trim();
@@ -169,6 +215,9 @@
                 website: website,
                 pageUrl: window.location.href
             };
+            if (title === TRIAL_SUBJECT) {
+                payload.trialFollowup = document.getElementById("cfTrialFollowup").checked;
+            }
             var response = null;
             var result = {};
 

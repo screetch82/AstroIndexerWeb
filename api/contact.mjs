@@ -11,6 +11,7 @@ const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_SUBJECT_LENGTH = 120;
 const MAX_MESSAGE_LENGTH = 4000;
+const TRIAL_SUBJECT = "Free Trial Request";
 
 export async function OPTIONS(request) {
     const origin = request.headers.get("Origin") || "";
@@ -104,6 +105,8 @@ function normalizePayload(payload) {
     const message = cleanMultilineText(payload.message, MAX_MESSAGE_LENGTH);
     const subject = cleanHeader(payload.subject || "Website Contact", MAX_SUBJECT_LENGTH);
     const pageUrl = cleanUrl(payload.pageUrl);
+    // Missing or malformed choices from older clients never enroll anyone.
+    const optedIn = payload.subject === TRIAL_SUBJECT && payload.trialFollowup === true;
 
     if (!name) {
         return { error: "Name is required." };
@@ -122,6 +125,7 @@ function normalizePayload(payload) {
             message,
             subject,
             pageUrl,
+            trialChoice: subject === TRIAL_SUBJECT ? (optedIn ? "yes-v1" : "no") : null,
         },
     };
 }
@@ -131,6 +135,8 @@ function buildTextEmail(payload, submittedAt) {
         `Name: ${payload.name}`,
         `Email: ${payload.email}`,
         `Submitted: ${submittedAt}`,
+        // The signed trial reader expects the choice only on line four, before visitor text.
+        payload.trialChoice ? `Trial follow-up: ${payload.trialChoice}` : "",
         payload.pageUrl ? `Page: ${payload.pageUrl}` : "",
         "",
         payload.message,
@@ -143,6 +149,7 @@ function buildHtmlEmail(payload, submittedAt) {
         "<p><strong>Name:</strong> ", escapeHtml(payload.name), "</p>",
         "<p><strong>Email:</strong> ", escapeHtml(payload.email), "</p>",
         "<p><strong>Submitted:</strong> ", escapeHtml(submittedAt), "</p>",
+        payload.trialChoice ? "<p><strong>Trial follow-up:</strong> " + payload.trialChoice + "</p>" : "",
         payload.pageUrl ? "<p><strong>Page:</strong> " + escapeHtml(payload.pageUrl) + "</p>" : "",
         "<hr>",
         "<p style=\"white-space:pre-wrap;\">", escapeHtml(payload.message), "</p>",
@@ -190,7 +197,8 @@ function cleanText(value, maxLength) {
     if (typeof value !== "string") {
         return "";
     }
-    return value.replace(/\s+/g, " ").trim().slice(0, maxLength);
+    // Also cover the extra line boundaries recognized by Python's splitlines().
+    return value.replace(/[\s\x1c-\x1e\u0085]+/g, " ").trim().slice(0, maxLength);
 }
 
 function cleanMultilineText(value, maxLength) {
