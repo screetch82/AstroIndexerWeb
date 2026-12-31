@@ -560,7 +560,6 @@ const translations = {
                     "All core features",
                     "Advanced Quality Analysis",
                     "Imaging Intelligence",
-                    "Photometry Tools",
                     "Custom equipment profiles",
                     "Multi-computer license"
                 ],
@@ -1170,7 +1169,6 @@ const translations = {
                     "Alle Kernfunktionen",
                     "Erweiterte Qualit\u00e4tsanalyse",
                     "Bild-Intelligenz",
-                    "Photometrie-Tools",
                     "Benutzerdefinierte Equipment-Profile",
                     "Mehrcomputer-Lizenz"
                 ],
@@ -1780,7 +1778,6 @@ const translations = {
                     "Todas las funciones principales",
                     "An\u00e1lisis de calidad avanzado",
                     "Inteligencia de Imagen",
-                    "Herramientas de fotometr\u00eda",
                     "Perfiles de equipo personalizados",
                     "Licencia multi-ordenador"
                 ],
