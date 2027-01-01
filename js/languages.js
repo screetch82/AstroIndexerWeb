@@ -113,15 +113,47 @@ const translations = {
             }
         },
 
-        // New in 1.0 RC1 Section
+        press: {
+            title: "In the Press",
+            summary: "In his preview of AstroIndexer 1.0, Trey Abbe explores how quality analysis and Imaging Intelligence help you choose which frames to stack across multiple nights.",
+            link: "Read the ScopeTrader article",
+            date: "December 11, 2026"
+        },
+
+        releases: {
+            cta: "New in 1.0",
+            highlights: "AstroIndexer 1.0 highlights",
+            date: "December 31, 2026",
+            subtitle: "What’s new in AstroIndexer, from the first betas to the stable release.",
+            stable: "Stable release",
+            intro: "AstroIndexer 1.0 is the first stable release for Windows, macOS and Linux.",
+            gpu: "GPU acceleration (beta) is available for compatible NVIDIA and AMD graphics cards on Windows and Linux. It is off until you turn it on.",
+            calibration: "Match calibration frames by sensor crop, share calibration sets across sessions and reuse master frames across FITS and XISF files.",
+            gallery: "Choose what appears on Gallery cards and explore five redesigned report views.",
+            help: "Watch video lessons from the Welcome screen or Help. The offline manual is now available in German and Spanish. You can switch languages without restarting.",
+            improved: "Improved",
+            scan: "Preview PSD and PSB files and cancel a scan while AstroIndexer is still looking for files.",
+            update: "Before you update",
+            library: "Version 1.0 opens libraries created with RC6 (27.8.0) or later. Older libraries cannot be upgraded.",
+            scores: "To compare older and current quality scores, run quality analysis again on those frames together.",
+            build: "Build",
+            builds: "Builds",
+            rc7Date: "December 12, 2026",
+            rc7: "Autopilot shows the folder size and image count before you start. Choose Scan only to browse your archive first, or stack just the latest night. Customize the information on Gallery cards.",
+            rc6Date: "November 28, 2026",
+            rc6: "Preview a stacking recipe and combine H-alpha with RGB or LRGB data. The guided updater verifies downloads and helps you recover from an interrupted update. Update 3 adds a 14-step screenshot tour in English, German and Spanish.",
+            rc5Date: "November 22, 2026",
+            rc5: "A redesigned Gallery gives your images more room. Open the frames behind a Performance Insight and return to the same view. Stack selected exposures and process the result inside AstroIndexer.",
+            rc4Date: "September 7, 2026",
+            rc4: "Quality analysis and automatic tagging run faster. The Planner shows target altitude, Moon position and darkness alongside your schedule. Switch between keepers, rejected frames and frames that need review.",
+            rc3Date: "August 23, 2026",
+            rc3: "Import capture details from DWARF smart telescopes and review flagged frames by imaging night.",
+            rc2Date: "July 24, 2026",
+            rc1Date: "June 28, 2026",
+            newsletter: "Read the RC1 newsletter"
+        },
+
         rc1: {
-            banner: {
-                badge: "New · 1.0 RC1",
-                text: "Built-in plate solver, one-click stacking & mobile apps"
-            },
-            eyebrow: "Release Candidate 1 · v1.0.0",
-            title: "New in 1.0 Release Candidate 1",
-            subtitle: "The biggest step yet toward 1.0 — acquisition and processing tools built right into AstroIndexer.",
             platesolver: {
                 title: "A Plate Solver, Built In",
                 description: "No more shelling out to an external tool. AstroIndexer's own plate solver detects the star field, computes the WCS solution, and stores native SIP distortion coefficients right alongside your frame. In the latest raw-light benchmark it posted an 18.6% lower median solve time than ASTAP.",
@@ -723,15 +755,47 @@ const translations = {
             }
         },
 
-        // New in 1.0 RC1 Section
+        press: {
+            title: "In der Presse",
+            summary: "In seiner Vorschau auf AstroIndexer 1.0 zeigt Trey Abbe, wie Qualitätsanalyse und Imaging Intelligence bei der Auswahl der besten Aufnahmen aus mehreren Nächten helfen.",
+            link: "Artikel bei ScopeTrader lesen (Englisch)",
+            date: "11. Dezember 2026"
+        },
+
+        releases: {
+            cta: "Neu in 1.0",
+            highlights: "Highlights von AstroIndexer 1.0",
+            date: "31. Dezember 2026",
+            subtitle: "Neuerungen in AstroIndexer von den ersten Betaversionen bis zur stabilen Version.",
+            stable: "Stabile Version",
+            intro: "AstroIndexer 1.0 ist die erste stabile Version für Windows, macOS und Linux.",
+            gpu: "Unter Windows und Linux können Sie mit kompatiblen NVIDIA- und AMD-Grafikkarten die GPU-Beschleunigung (Beta) nutzen. Sie ist standardmäßig ausgeschaltet.",
+            calibration: "AstroIndexer berücksichtigt den Sensorausschnitt bei der Kalibrierung. Sie können Kalibrierungssätze für mehrere Sitzungen und Masterframes für FITS und XISF verwenden.",
+            gallery: "Legen Sie fest, was auf den Galeriekarten erscheint, und entdecken Sie fünf neu gestaltete Berichtsansichten.",
+            help: "Öffnen Sie Videolektionen über den Willkommensbildschirm oder die Hilfe. Das Offline-Handbuch gibt es jetzt auch auf Deutsch und Spanisch. Die Sprache lässt sich ohne Neustart wechseln.",
+            improved: "Verbessert",
+            scan: "Die Vorschau unterstützt PSD- und PSB-Dateien. Sie können einen Scan schon während der Dateisuche abbrechen.",
+            update: "Vor dem Update",
+            library: "Version 1.0 öffnet Bibliotheken, die mit RC6 (27.8.0) oder neuer erstellt wurden. Ältere Bibliotheken lassen sich nicht aktualisieren.",
+            scores: "Um ältere und aktuelle Qualitätswerte zu vergleichen, analysieren Sie die betreffenden Aufnahmen noch einmal gemeinsam.",
+            build: "Build",
+            builds: "Builds",
+            rc7Date: "12. Dezember 2026",
+            rc7: "Autopilot zeigt vor dem Start Ordnergröße und Bildanzahl an. Sie können zunächst nur Ihr Archiv einlesen oder gezielt die letzte Nacht stacken. Auf den Galeriekarten bestimmen Sie selbst, welche Angaben erscheinen.",
+            rc6Date: "28. November 2026",
+            rc6: "Sehen Sie sich vor dem Stacken die Verarbeitungsschritte an und kombinieren Sie H-Alpha mit RGB- oder LRGB-Daten. Der Update-Assistent prüft Downloads und hilft nach einem unterbrochenen Update. Update 3 ergänzt eine bebilderte Tour mit 14 Stationen auf Deutsch, Englisch und Spanisch.",
+            rc5Date: "22. November 2026",
+            rc5: "Die neue Galerie gibt Ihren Bildern mehr Platz. Öffnen Sie die Aufnahmen zu einem Analyseergebnis und kehren Sie zur selben Ansicht zurück. Sie können ausgewählte Aufnahmen direkt in AstroIndexer stacken und das Ergebnis bearbeiten.",
+            rc4Date: "7. September 2026",
+            rc4: "Qualitätsanalyse und automatische Verschlagwortung laufen schneller. Der Planer zeigt Objekthöhe, Mondposition und Dunkelheit neben Ihrem Zeitplan. Wechseln Sie zwischen guten, abgelehnten und noch zu prüfenden Aufnahmen.",
+            rc3Date: "23. August 2026",
+            rc3: "Importieren Sie Aufnahmedaten von DWARF-Smart-Teleskopen und prüfen Sie markierte Aufnahmen nach Aufnahmenacht.",
+            rc2Date: "24. Juli 2026",
+            rc1Date: "28. Juni 2026",
+            newsletter: "RC1-Newsletter lesen"
+        },
+
         rc1: {
-            banner: {
-                badge: "Neu · 1.0 RC1",
-                text: "Integrierter Plate Solver, Ein-Klick-Stacking & mobile Apps"
-            },
-            eyebrow: "Release Candidate 1 · v1.0.0",
-            title: "Neu in 1.0 Release Candidate 1",
-            subtitle: "Der bisher größte Schritt Richtung 1.0 — Aufnahme- und Verarbeitungswerkzeuge direkt in AstroIndexer integriert.",
             platesolver: {
                 title: "Ein integrierter Plate Solver",
                 description: "Kein Auslagern an ein externes Tool mehr. AstroIndexers eigener Plate Solver erkennt das Sternfeld, berechnet die WCS-Lösung und speichert native SIP-Verzeichnungskoeffizienten direkt beim Frame. Im aktuellen Rohbild-Benchmark erreichte er eine 18,6% niedrigere mediane Lösungszeit als ASTAP.",
@@ -1332,15 +1396,47 @@ const translations = {
             }
         },
 
-        // New in 1.0 RC1 Section
+        press: {
+            title: "En la prensa",
+            summary: "En su avance de AstroIndexer 1.0, Trey Abbe explica cómo el análisis de calidad e Imaging Intelligence te ayudan a elegir qué tomas de varias noches conviene apilar.",
+            link: "Leer el artículo de ScopeTrader (en inglés)",
+            date: "11 de diciembre de 2026"
+        },
+
+        releases: {
+            cta: "Novedades de 1.0",
+            highlights: "Lo más destacado de AstroIndexer 1.0",
+            date: "31 de diciembre de 2026",
+            subtitle: "Novedades de AstroIndexer desde las primeras betas hasta la versión estable.",
+            stable: "Versión estable",
+            intro: "AstroIndexer 1.0 es la primera versión estable para Windows, macOS y Linux.",
+            gpu: "Puedes activar la aceleración por GPU (beta) con tarjetas NVIDIA y AMD compatibles en Windows y Linux. Está desactivada de forma predeterminada.",
+            calibration: "AstroIndexer tiene en cuenta el recorte del sensor al buscar tomas de calibración. Puedes compartir conjuntos entre sesiones y reutilizar las tomas maestras con archivos FITS y XISF.",
+            gallery: "Elige qué datos aparecen en las tarjetas de la galería y consulta cinco vistas de informes rediseñadas.",
+            help: "Accede a las videolecciones desde la pantalla de bienvenida o la ayuda. El manual sin conexión ya está disponible en alemán y español. Puedes cambiar de idioma sin reiniciar.",
+            improved: "Mejora",
+            scan: "Puedes previsualizar archivos PSD y PSB y cancelar el análisis mientras AstroIndexer aún busca archivos.",
+            update: "Antes de actualizar",
+            library: "La versión 1.0 abre bibliotecas creadas con RC6 (27.8.0) o posterior. Las bibliotecas anteriores no se pueden actualizar.",
+            scores: "Para comparar puntuaciones de calidad antiguas y actuales, vuelve a analizar juntas las tomas correspondientes.",
+            build: "Compilación",
+            builds: "Compilaciones",
+            rc7Date: "12 de diciembre de 2026",
+            rc7: "El piloto automático muestra el tamaño de la carpeta y el número de imágenes antes de empezar. Puedes explorar primero tu archivo con un simple escaneo o apilar solo la última noche. Elige qué datos aparecen en las tarjetas de la galería.",
+            rc6Date: "28 de noviembre de 2026",
+            rc6: "Revisa la receta de apilado y combina H-alfa con datos RGB o LRGB. El asistente comprueba las descargas y te ayuda a recuperar una actualización interrumpida. La tercera actualización añade una visita guiada de 14 pasos con capturas en español, inglés y alemán.",
+            rc5Date: "22 de noviembre de 2026",
+            rc5: "La nueva galería deja más espacio para tus imágenes. Consulta las tomas que respaldan un resultado del análisis de rendimiento y vuelve a la misma vista. Puedes apilar las tomas seleccionadas y procesar el resultado en AstroIndexer.",
+            rc4Date: "7 de septiembre de 2026",
+            rc4: "El análisis de calidad y el etiquetado automático son más rápidos. El planificador muestra la altura del objeto, la posición de la Luna y las horas de oscuridad junto al horario. Puedes alternar entre tomas aceptadas, rechazadas y pendientes de revisión.",
+            rc3Date: "23 de agosto de 2026",
+            rc3: "Importa datos de captura de los telescopios inteligentes DWARF y revisa las tomas marcadas por noche de observación.",
+            rc2Date: "24 de julio de 2026",
+            rc1Date: "28 de junio de 2026",
+            newsletter: "Leer el boletín de RC1"
+        },
+
         rc1: {
-            banner: {
-                badge: "Nuevo · 1.0 RC1",
-                text: "Plate solver integrado, apilado con un clic y apps móviles"
-            },
-            eyebrow: "Release Candidate 1 · v1.0.0",
-            title: "Novedades en 1.0 Release Candidate 1",
-            subtitle: "El mayor paso hasta ahora hacia 1.0 — herramientas de adquisición y procesado integradas directamente en AstroIndexer.",
             platesolver: {
                 title: "Un Plate Solver Integrado",
                 description: "Se acabó depender de una herramienta externa. El propio plate solver de AstroIndexer detecta el campo estelar, calcula la solución WCS y guarda coeficientes de distorsión SIP nativos junto a tu frame. En el último benchmark con tomas en bruto registró un tiempo mediano de resolución un 18,6% menor que ASTAP.",

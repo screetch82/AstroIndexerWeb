@@ -11,11 +11,55 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <style>
         .changelog-container { max-width: 860px; }
-        .version-block { margin-bottom: 56px; }
+        .version-block { margin-bottom: 56px; scroll-margin-top: 100px; }
+        .release-links, .build-tags {
+            align-items: center;
+            gap: 8px;
+            font: 13px var(--font-mono);
+        }
+        .release-links {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            max-width: 500px;
+            margin: 24px auto 0;
+        }
+        @media (max-width: 540px) {
+            .page-header h1 { font-size: min(7.5vw, 30px); }
+            .release-links { grid-template-columns: repeat(4, 1fr); max-width: 320px; }
+        }
+        .release-links a {
+            padding: 12px 0;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            color: var(--txt);
+            text-decoration: none;
+        }
+        .release-links a:first-child, .release-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .build-tags {
+            display: flex;
+            flex-wrap: wrap;
+            color: var(--text-secondary);
+            margin-top: 14px;
+        }
+        .build-tags + p { margin-top: 16px; }
+        .build-tags code {
+            font: inherit;
+            font-size: 12px;
+            padding: 3px 7px;
+            border-radius: 3px;
+            background: var(--bg3);
+        }
+        .version-block a { color: var(--hl); text-underline-offset: 4px; }
+        .version-block a:hover { color: var(--txt); }
+        .changelog-section { padding-top: 12px; }
         .version-header {
             display: flex;
             align-items: baseline;
-            gap: 16px;
+            flex-wrap: wrap;
+            gap: 4px 16px;
             margin-bottom: 8px;
         }
         .version-header h2 {
@@ -34,6 +78,7 @@
             line-height: 1.7;
             margin-bottom: 28px;
         }
+        .version-block[id^="rc"] .version-summary { margin-bottom: 14px; }
         .change-category {
             margin-bottom: 28px;
         }
@@ -138,20 +183,102 @@
     <!-- Page Header -->
     <section class="page-header">
         <div class="container">
-            <h1>Changelog</h1>
-            <p class="page-subtitle">Everything new, improved, and fixed across AstroIndexer releases.</p>
+            <h1 data-i18n="nav.changelog">Changelog</h1>
+            <p class="page-subtitle" data-i18n="releases.subtitle">What’s new in AstroIndexer, from the first betas to the stable release.</p>
+            <div class="release-links">
+                <a href="#v1-0">1.0</a>
+                <a href="#rc7">RC7</a>
+                <a href="#rc6">RC6</a>
+                <a href="#rc5">RC5</a>
+                <a href="#rc4">RC4</a>
+                <a href="#rc3">RC3</a>
+                <a href="#rc2">RC2</a>
+                <a href="#rc1">RC1</a>
+            </div>
         </div>
     </section>
 
     <!-- Changelog Content -->
-    <section class="doc-section">
+    <section class="doc-section changelog-section">
         <div class="container changelog-container">
 
-            <!-- 1.0 Release Candidate 2 -->
-            <div class="version-block">
+            <div class="version-block" id="v1-0">
+                <div class="version-header">
+                    <h2>AstroIndexer 1.0</h2>
+                    <span class="tag tag-new" data-i18n="releases.stable">Stable release</span>
+                    <time class="version-date" datetime="2026-12-31" data-i18n="releases.date">December 31, 2026</time>
+                </div>
+                <p class="version-summary" data-i18n="releases.intro">AstroIndexer 1.0 is the first stable release for Windows, macOS and Linux.</p>
+
+                <div class="change-category">
+                    <h3 data-i18n="nav.whatsnew">What's New</h3>
+                    <ul>
+                        <li><strong data-i18n="features.items.quality.title">Quality Analysis</strong> &mdash; <span data-i18n="releases.gpu">GPU acceleration (beta) is available for compatible NVIDIA and AMD graphics cards on Windows and Linux. It is off until you turn it on.</span></li>
+                        <li><span data-i18n="releases.calibration">Match calibration frames by sensor crop, share calibration sets across sessions and reuse master frames across FITS and XISF files.</span></li>
+                        <li><span data-i18n="releases.gallery">Choose what appears on Gallery cards and explore five redesigned report views.</span></li>
+                        <li><span data-i18n="releases.help">Watch video lessons from the Welcome screen or Help. The offline manual is now available in German and Spanish. You can switch languages without restarting.</span></li>
+                        <li><span class="tag tag-improved" data-i18n="releases.improved">Improved</span> <span data-i18n="releases.scan">Preview PSD and PSB files and cancel a scan while AstroIndexer is still looking for files.</span></li>
+                    </ul>
+                </div>
+                <div class="change-category">
+                    <h3 data-i18n="releases.update">Before you update</h3>
+                    <ul>
+                        <li><span data-i18n="releases.library">Version 1.0 opens libraries created with RC6 (27.8.0) or later. Older libraries cannot be upgraded.</span></li>
+                        <li><span data-i18n="releases.scores">To compare older and current quality scores, run quality analysis again on those frames together.</span></li>
+                    </ul>
+                </div>
+                <p class="build-tags"><span data-i18n="releases.build">Build</span> <code>v27.14.6</code></p>
+            </div>
+
+            <div class="version-block" id="rc7">
+                <div class="version-header">
+                    <h2>1.0 Release Candidate 7</h2>
+                    <time class="version-date" datetime="2026-12-12" data-i18n="releases.rc7Date">December 12, 2026</time>
+                </div>
+                <p class="version-summary" data-i18n="releases.rc7">Autopilot shows the folder size and image count before you start. Choose Scan only to browse your archive first, or stack just the latest night. Customize the information on Gallery cards.</p>
+                <p class="build-tags"><span data-i18n="releases.builds">Builds</span> <code>27.14.2</code> <code>27.14.3</code> <code>27.14.4</code> <code>27.14.5</code></p>
+            </div>
+
+            <div class="version-block" id="rc6">
+                <div class="version-header">
+                    <h2>1.0 Release Candidate 6</h2>
+                    <time class="version-date" datetime="2026-11-28" data-i18n="releases.rc6Date">November 28, 2026</time>
+                </div>
+                <p class="version-summary" data-i18n="releases.rc6">Preview a stacking recipe and combine H-alpha with RGB or LRGB data. The guided updater verifies downloads and helps you recover from an interrupted update. Update 3 adds a 14-step screenshot tour in English, German and Spanish.</p>
+                <p class="build-tags"><span data-i18n="releases.builds">Builds</span> <code>v27.8.0-rc6</code> <code>v27.9.0-rc6</code> <code>v27.10.0-rc6</code> <code>v27.11.0-rc6</code></p>
+            </div>
+
+            <div class="version-block" id="rc5">
+                <div class="version-header">
+                    <h2>1.0 Release Candidate 5</h2>
+                    <time class="version-date" datetime="2026-11-22" data-i18n="releases.rc5Date">November 22, 2026</time>
+                </div>
+                <p class="version-summary" data-i18n="releases.rc5">A redesigned Gallery gives your images more room. Open the frames behind a Performance Insight and return to the same view. Stack selected exposures and process the result inside AstroIndexer.</p>
+                <p class="build-tags"><span data-i18n="releases.builds">Builds</span> <code>v27.5.0-rc5</code> <code>v27.5.1-rc5</code> <code>v27.5.2-rc5</code> <code>v27.5.3-rc5</code></p>
+            </div>
+
+            <div class="version-block" id="rc4">
+                <div class="version-header">
+                    <h2>1.0 Release Candidate 4</h2>
+                    <time class="version-date" datetime="2026-09-07" data-i18n="releases.rc4Date">September 7, 2026</time>
+                </div>
+                <p class="version-summary" data-i18n="releases.rc4">Quality analysis and automatic tagging run faster. The Planner shows target altitude, Moon position and darkness alongside your schedule. Switch between keepers, rejected frames and frames that need review.</p>
+                <p class="build-tags"><span data-i18n="releases.builds">Builds</span> <code>v26.1.0-rc4</code> <code>v26.2.0</code> <code>v26.6.0-rc4</code></p>
+            </div>
+
+            <div class="version-block" id="rc3">
+                <div class="version-header">
+                    <h2>1.0 Release Candidate 3</h2>
+                    <time class="version-date" datetime="2026-08-23" data-i18n="releases.rc3Date">August 23, 2026</time>
+                </div>
+                <p class="version-summary" data-i18n="releases.rc3">Import capture details from DWARF smart telescopes and review flagged frames by imaging night.</p>
+                <p class="build-tags"><span data-i18n="releases.builds">Builds</span> <code>v25.0.0-rc3</code></p>
+            </div>
+
+            <div class="version-block" id="rc2">
                 <div class="version-header">
                     <h2>1.0 Release Candidate 2</h2>
-                    <span class="version-date">July 24, 2026</span>
+                    <time class="version-date" datetime="2026-07-24" data-i18n="releases.rc2Date">July 24, 2026</time>
                 </div>
                 <p class="version-summary">
                     Another step toward the full 1.0 release &mdash; RC2 tunes what RC1 introduced rather than
@@ -169,13 +296,13 @@
                         <li><span class="tag tag-improved">Improved</span> <strong>Stability across long runs</strong> &mdash; a broad pass over scanning, stacking, plate solving, cancellation and shutdown, plus updated 3D renders throughout the Backfocus Manager</li>
                     </ul>
                 </div>
+                <p class="build-tags"><span data-i18n="releases.builds">Builds</span> <code>v24.0.0-rc2</code> <code>v24.1.0-rc2</code></p>
             </div>
 
-            <!-- 1.0 Release Candidate 1 -->
-            <div class="version-block">
+            <div class="version-block" id="rc1">
                 <div class="version-header">
                     <h2>1.0 Release Candidate 1</h2>
-                    <span class="version-date">June 28, 2026</span>
+                    <time class="version-date" datetime="2026-06-28" data-i18n="releases.rc1Date">June 28, 2026</time>
                 </div>
                 <p class="version-summary">
                     The first release candidate, opening the final validation phase before the full 1.0
@@ -193,6 +320,8 @@
                         </li>
                     </ul>
                 </div>
+                <p class="build-tags"><span data-i18n="releases.builds">Builds</span> <code>v23.28.1-rc1</code> <code>v23.29.0-rc1</code> <code>v23.30.0-rc1</code> <code>v23.31.0-rc1</code> <code>v23.32.1-rc1</code> <code>v23.33.0-rc1</code> <code>v23.33.1</code> <code>v23.35.0-rc1</code> <code>v23.36.0-rc1</code></p>
+                <p><a href="newsletter/rc1/" data-i18n="releases.newsletter">Read the RC1 newsletter</a></p>
             </div>
 
             <!-- Beta 6 -->
@@ -303,7 +432,7 @@
         </div>
     </footer>
 
-    <script src="js/languages.js?v=copy-20261231"></script>
+    <script src="js/languages.js?v=release-1-0"></script>
     <script src="js/contact-form.js"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
     <title>AstroIndexer - Professional Astrophotography Management</title>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=release-1-0">
     <link rel="stylesheet" href="css/language-switcher.css">
 
     <!-- Favicon -->
@@ -156,7 +156,7 @@ html.mm-static #heroSlot img{visibility:visible}
                 <li><a href="#insights" data-i18n="nav.whatis">What Is AstroIndexer?</a></li>
                 <li><a href="#features" data-i18n="nav.features">Features</a></li>
                 <li><a href="mobile.html" data-i18n="nav.mobile">Mobile App</a></li>
-                <li><a href="#whats-new-rc1" data-i18n="nav.whatsnew">What's New</a></li>
+                <li><a href="changelog.html#v1-0" data-i18n="nav.whatsnew">What's New</a></li>
                 <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
                 <li><a href="docs.html" data-i18n="nav.documentation">Documentation</a></li>
                 <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
@@ -177,7 +177,7 @@ html.mm-static #heroSlot img{visibility:visible}
     <div id="heroActions">
       <div class="row">
         <a href="#download" class="btn-primary btn-large">Download Free</a>
-        <a href="newsletter/rc1/" class="btn-secondary btn-large">See what's new</a>
+        <a href="changelog.html#v1-0" class="btn-secondary btn-large" data-i18n="releases.cta">New in 1.0</a>
       </div>
       <div class="note" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</div>
     </div>
@@ -267,6 +267,15 @@ html.mm-static #heroSlot img{visibility:visible}
             <p class="insights-caption" data-i18n="insights.caption">Your insights are generated from your own sessions. No manual data entry required.</p>
         </div>
     </section>
+
+    <aside id="press" class="press-mention container" aria-labelledby="press-heading">
+        <h2 id="press-heading" data-i18n="press.title">In the Press</h2>
+        <p data-i18n="press.summary">In his preview of AstroIndexer 1.0, Trey Abbe explores how quality analysis and Imaging Intelligence help you choose which frames to stack across multiple nights.</p>
+        <a href="https://scopetrader.com/astrophotography-organizer-astroindexer-nears-1.0/" hreflang="en" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="press.link">Read the ScopeTrader article</span> <span aria-hidden="true">↗</span>
+        </a>
+        <time datetime="2026-12-11" data-i18n="press.date">December 11, 2026</time>
+    </aside>
 
     <!-- Equipment Performance Section -->
     <section class="equipment-perf-section">
@@ -607,7 +616,10 @@ html.mm-static #heroSlot img{visibility:visible}
 
             <!-- New in 1.0 Release Candidate 1 — folded into the showcase, leading it -->
             <div id="whats-new-rc1" class="rc1-group">
-            <p class="rc1-eyebrow" data-i18n="rc1.title">New in 1.0 Release Candidate 1</p>
+            <p class="rc1-eyebrow">
+                <span data-i18n="releases.highlights">AstroIndexer 1.0 highlights</span> ·
+                <time datetime="2026-12-31" data-i18n="releases.date">December 31, 2026</time>
+            </p>
 
             <!-- Native Plate Solver -->
             <div class="feature-detail">
@@ -1124,6 +1136,7 @@ html.mm-static #heroSlot img{visibility:visible}
                         <li><a href="#features" data-i18n="footer.product.links.features">Features</a></li>
                         <li><a href="#pricing" data-i18n="footer.product.links.pricing">Pricing</a></li>
                         <li><a href="changelog.html" data-i18n="footer.product.links.changelog">Changelog</a></li>
+                        <li><a href="#press" data-i18n="press.title">In the Press</a></li>
                         <li><a href="#roadmap" data-i18n="footer.product.links.roadmap">Roadmap</a></li>
                     </ul>
                 </div>
@@ -1157,7 +1170,7 @@ html.mm-static #heroSlot img{visibility:visible}
     </footer>
 
     <!-- Scripts -->
-    <script src="js/languages.js?v=copy-20261231"></script>
+    <script src="js/languages.js?v=release-1-0"></script>
     <script>
         // Initialize smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {

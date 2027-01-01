@@ -1516,6 +1516,43 @@ body.on-landing .language-switcher {
     line-height: 1.4;
 }
 
+.press-mention {
+    max-width: 760px;
+    padding-bottom: 64px;
+    scroll-margin-top: 100px;
+    text-align: center;
+}
+
+.press-mention h2 {
+    font: 500 13px var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+}
+
+.press-mention p {
+    margin: 16px auto;
+    font: 600 clamp(20px, 2vw, 26px)/1.4 var(--font-display);
+    text-wrap: balance;
+}
+
+.press-mention a {
+    color: var(--hl);
+    text-underline-offset: 4px;
+}
+
+.press-mention a:hover { color: var(--txt); }
+.press-mention time {
+    display: inline-block;
+    margin: 0 12px;
+    font: 13px var(--font-mono);
+    color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+    .press-mention time { display: block; margin-top: 12px; }
+}
+
 /* ─── Equipment Performance Section ───────── */
 .equipment-perf-section {
     padding: 80px 0;

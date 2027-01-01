@@ -271,7 +271,7 @@ FILM = r'''
     <div id="heroActions">
       <div class="row">
         <a href="#download" class="btn-primary btn-large">Download Free</a>
-        <a href="newsletter/rc1/" class="btn-secondary btn-large">See what's new</a>
+        <a href="changelog.html#v1-0" class="btn-secondary btn-large" data-i18n="releases.cta">New in 1.0</a>
       </div>
       <div class="note" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</div>
     </div>
