@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Thank you for purchasing AstroIndexer. Your license is on its way by email - get set up while you wait.">
+    <meta name="description" content="Thank you for purchasing AstroIndexer Professional. Learn how to install the license file sent to your email address.">
     <meta name="robots" content="noindex">
     <title>Thank you for your purchase | AstroIndexer</title>
     <link rel="stylesheet" href="css/style.css">
@@ -29,7 +29,7 @@
             </a>
             <a href="#" class="language-option" data-lang="es">
                 <span class="flag">&#127466;&#127480;</span>
-                <span>Espanol</span>
+                <span>Español</span>
             </a>
         </div>
     </div>
@@ -72,7 +72,7 @@
             <h1 class="ty-title" data-i18n="thanks.title">Thank you for your purchase!</h1>
 
             <p class="ty-message" data-i18n="thanks.message">
-                Your AstroIndexer license is on its way. We're preparing your activation email right now — it usually arrives within a few minutes.
+                We’ll send your AstroIndexer Professional license to the email address you used at checkout. Save the attached .json file.
             </p>
 
             <!-- Email link kept as its own node so the i18n engine (textContent) keeps it. -->
@@ -93,8 +93,9 @@
     <section class="ty-section alt-bg">
         <div class="container">
             <div class="ty-section-head">
-                <h2 data-i18n="thanks.next.title">While your license arrives, get set up</h2>
-                <p data-i18n="thanks.next.sub">A few minutes now saves hours later.</p>
+                <h2 data-i18n="thanks.next.title">Activate AstroIndexer Professional</h2>
+                <p data-i18n="thanks.next.sub">If AstroIndexer asks for a license at startup, choose “Install License...” and select the .json file.</p>
+                <p data-i18n="thanks.upgrade">Already using the trial? Go to Options → Application Settings... → General → License → Load License File... and select your new .json file.</p>
             </div>
 
             <div class="ty-split">
@@ -140,7 +141,7 @@
         <div class="container">
             <div class="ty-help">
                 <p>
-                    <span data-i18n="thanks.activate">Your license email includes your key and activation steps. Trouble activating? Email</span>
+                    <span data-i18n="thanks.activate">Trouble activating your license? Email</span>
                     <a href="mailto:support@astroindexer.com">support@astroindexer.com</a>.
                 </p>
             </div>
@@ -186,22 +187,20 @@
         </div>
     </footer>
 
-    <!-- Shared language system, then page-specific strings, then the contact modal.
-         Loading languages.js FIRST is what makes the bilingual strings actually apply -
-         the previous version injected before the script loaded, so window.translations
-         was undefined and the German copy never took effect. -->
-    <script src="js/languages.js"></script>
+    <!-- Shared language system, then page-specific strings, then the contact modal. -->
+    <script src="js/languages.js?v=offer-1-0"></script>
     <script>
         (function () {
             if (!window.translations) return;
             window.translations.en.thanks = {
                 title: "Thank you for your purchase!",
-                message: "Your AstroIndexer license is on its way. We're preparing your activation email right now — it usually arrives within a few minutes.",
+                message: "We’ll send your AstroIndexer Professional license to the email address you used at checkout. Save the attached .json file.",
                 note: "If you don't see it within an hour, please check your spam folder or contact",
                 noteEnd: "with your purchase confirmation.",
                 home: "Back to Homepage",
                 docs: "Getting Started Guide",
-                next: { title: "While your license arrives, get set up", sub: "A few minutes now saves hours later." },
+                next: { title: "Activate AstroIndexer Professional", sub: "If AstroIndexer asks for a license at startup, choose “Install License...” and select the .json file." },
+                upgrade: "Already using the trial? Go to Options → Application Settings... → General → License → Load License File... and select your new .json file.",
                 video: {
                     title: "See AstroIndexer in action",
                     desc: "A short tour of how AstroIndexer scans, scores, and organizes thousands of frames — so you spend less time managing files and more time imaging."
@@ -211,16 +210,17 @@
                     faq: { title: "FAQ", desc: "Answers to the most common setup and licensing questions.", more: "Read the FAQ →" },
                     news: { title: "What's New", desc: "See the latest features and fixes in this release.", more: "View changelog →" }
                 },
-                activate: "Your license email includes your key and activation steps. Trouble activating? Email"
+                activate: "Trouble activating your license? Email"
             };
             window.translations.de.thanks = {
                 title: "Vielen Dank für Ihren Kauf!",
-                message: "Ihre AstroIndexer-Lizenz ist auf dem Weg. Ihre Aktivierungs-E-Mail wird gerade vorbereitet — sie trifft üblicherweise innerhalb weniger Minuten ein.",
+                message: "Wir senden Ihre Lizenz für AstroIndexer Professional an die beim Kauf angegebene E-Mail-Adresse. Speichern Sie die angehängte .json-Datei.",
                 note: "Sollte sie nicht innerhalb einer Stunde eintreffen, prüfen Sie bitte Ihren Spam-Ordner oder kontaktieren Sie",
                 noteEnd: "mit Ihrer Kaufbestätigung.",
                 home: "Zurück zur Startseite",
                 docs: "Erste Schritte",
-                next: { title: "Während Ihre Lizenz eintrifft: Erste Schritte", sub: "Ein paar Minuten jetzt sparen später Stunden." },
+                next: { title: "AstroIndexer Professional aktivieren", sub: "Wenn AstroIndexer beim Start nach einer Lizenz fragt, klicken Sie auf „Install License...“ und wählen Sie die .json-Datei aus." },
+                upgrade: "Nutzen Sie bereits die Testversion? Öffnen Sie Options → Application Settings... → General → License → Load License File... und wählen Sie die neue .json-Datei aus.",
                 video: {
                     title: "AstroIndexer in Aktion",
                     desc: "Eine kurze Tour, wie AstroIndexer Tausende von Aufnahmen scannt, bewertet und organisiert — damit Sie weniger Zeit mit der Dateiverwaltung und mehr Zeit mit dem Fotografieren verbringen."
@@ -230,11 +230,31 @@
                     faq: { title: "FAQ", desc: "Antworten auf die häufigsten Fragen zu Einrichtung und Lizenz.", more: "FAQ lesen →" },
                     news: { title: "Neuigkeiten", desc: "Die neuesten Funktionen und Verbesserungen dieser Version.", more: "Changelog ansehen →" }
                 },
-                activate: "Ihre Lizenz-E-Mail enthält Ihren Schlüssel und die Aktivierungsschritte. Probleme bei der Aktivierung? Schreiben Sie an"
+                activate: "Probleme bei der Aktivierung Ihrer Lizenz? Schreiben Sie an"
+            };
+            window.translations.es.thanks = {
+                title: "¡Gracias por tu compra!",
+                message: "Te enviaremos la licencia de AstroIndexer Professional al correo electrónico que usaste al comprar. Guarda el archivo .json adjunto.",
+                note: "Si no recibes el correo al cabo de una hora, revisa la carpeta de spam o escribe a",
+                noteEnd: "con tu confirmación de compra.",
+                home: "Volver al inicio",
+                docs: "Guía de primeros pasos",
+                next: { title: "Activa AstroIndexer Professional", sub: "Si AstroIndexer te pide una licencia al iniciarse, elige «Install License...» y selecciona el archivo .json." },
+                upgrade: "¿Ya usas la versión de prueba? Ve a Options → Application Settings... → General → License → Load License File... y selecciona el nuevo archivo .json.",
+                video: {
+                    title: "AstroIndexer en acción",
+                    desc: "Descubre cómo AstroIndexer analiza, puntúa y organiza miles de tomas para que dediques más tiempo a fotografiar el cielo."
+                },
+                card: {
+                    start: { title: "Primeros pasos", desc: "Configura tu biblioteca y realiza tu primer análisis en minutos.", more: "Abrir la guía →" },
+                    faq: { title: "Preguntas frecuentes", desc: "Resuelve tus dudas sobre la configuración y las licencias.", more: "Ver preguntas frecuentes →" },
+                    news: { title: "Novedades", desc: "Consulta las novedades y correcciones de esta versión.", more: "Ver historial de cambios →" }
+                },
+                activate: "¿Tienes problemas para activar la licencia? Escribe a"
             };
             if (window.languageManager) window.languageManager.applyTranslations();
         })();
     </script>
-    <script src="js/contact-form.js"></script>
+    <script src="js/contact-form.js?v=offer-1-0"></script>
 </body>
 </html>

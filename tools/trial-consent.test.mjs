@@ -108,3 +108,20 @@ test('trial checkbox is optional, resets on reopen, and never opts a regular con
     await send();
     assert.equal(calls[2].trialFollowup, undefined);
 });
+
+test('localized trial instructions preserve the exact request subject and optional consent', async () => {
+    for (const lang of ['en', 'de', 'es']) {
+        const { open, send, elements, calls } = modal(lang);
+        open(trial);
+        assert.match(elements.cfIntro.textContent, /14/);
+        assert.match(elements.cfIntro.textContent, /10/);
+        await send();
+        assert.equal(calls[0].subject, trial);
+        assert.equal(calls[0].trialFollowup, false);
+        open('Contact Us');
+        assert.doesNotMatch(elements.cfIntro.textContent, /14/);
+        await send();
+        assert.equal(calls[1].subject, 'Contact Us');
+        assert.equal(calls[1].trialFollowup, undefined);
+    }
+});

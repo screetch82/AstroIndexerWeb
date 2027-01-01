@@ -97,3 +97,56 @@ test('the Pages artifact source contains the Apple Pay association file from Pad
     const association = JSON.parse(Buffer.from(raw, 'hex').toString('utf8'));
     assert.ok(association.pspId && association.signature);
 });
+
+test('all three languages distinguish the free trial, planned Standard and paid Professional', () => {
+    const window = {};
+    const document = { readyState: 'loading', addEventListener() {} };
+    runInNewContext(read('js/languages.js'), { window, document });
+    for (const [lang, { pricing, hero, download }] of Object.entries(window.translations)) {
+        const { trial, personal, professional } = pricing;
+        assert.match(hero.priceTeaser, /14.*10.*Professional/, lang);
+        assert.match(trial.duration, /14.*(issue|Ausstellung|emisión)/, lang);
+        assert.ok(trial.features.some(text => text.includes(professional.features[3])), lang);
+        assert.match(trial.features.join(' '), /10 (astronomical objects|astronomische Objekte|objetos astronómicos)/i, lang);
+        assert.match(trial.features.join(' '), /video|vídeo/i, lang);
+        assert.match(trial.cta, /request|anfordern|solicitar/i, lang);
+        assert.match(download.note, /mail|correo/i, lang);
+        assert.equal(personal.price.replace(/\D/g, ''), '49', lang);
+        for (const plan of [personal, professional]) {
+            assert.match(plan.features.join(' '), /3 (devices|Geräten?|dispositivos)/, lang);
+        }
+        assert.doesNotMatch(JSON.stringify(pricing), /full feature access|voll(er|em) (Funktionsumfang|Zugriff)|acceso completo/i, lang);
+    }
+});
+
+test('the trial request and installation steps stay available after download and purchase', () => {
+    for (const html of [homepage, read('index.source.html'), download]) {
+        const buttons = html.match(/<button[^>]+data-i18n="pricing.trial.cta"[^>]*>/g);
+        assert.equal(buttons.length, html === download ? 1 : 2);
+        for (const button of buttons) assert.match(button, /openContactForm\('Free Trial Request'\)/);
+    }
+    const thanks = read('thank-you.html');
+    for (const page of [download, thanks]) {
+        const window = {};
+        const document = { readyState: 'loading', addEventListener() {} };
+        runInNewContext(read('js/languages.js'), { window, document });
+        const strings = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+            .find(([, body]) => body.includes('window.translations'));
+        runInNewContext(strings[1], { window });
+        for (const lang of ['en', 'de', 'es']) {
+            const translations = window.translations[lang];
+            for (const [, key] of page.matchAll(/data-i18n="((?:download|thanks)\.[^"]+)"/g)) {
+                assert.ok(key.split('.').reduce((obj, part) => obj?.[part], translations), lang + ' ' + key);
+            }
+            assert.match(JSON.stringify(page === thanks ? translations.thanks : translations.download), /\.json/i, lang);
+        }
+    }
+    assert.doesNotMatch(thanks, /within a few minutes|innerhalb weniger Minuten|includes your key/i);
+});
+
+test('archived pages cannot direct customers to obsolete installers', () => {
+    const archive = read('newsletter/rc1/index.html');
+    assert.match(archive, /archive/i);
+    assert.doesNotMatch(archive, />Update to RC1<|>Download AstroIndexer 1\.0 RC1</);
+    assert.match(read('index_backup.html'), /http-equiv="refresh" content="0;\s*url=\//i);
+});

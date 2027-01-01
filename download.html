@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your AstroIndexer download is starting. Get set up fast with the Getting Started guide, FAQ, and what's new.">
+    <meta name="description" content="Download AstroIndexer 1.0, request a free 14-day trial for up to 10 astronomical objects, or install your existing license.">
     <meta name="robots" content="noindex">
     <title>Thank you for downloading | AstroIndexer</title>
     <link rel="stylesheet" href="css/style.css">
@@ -29,7 +29,7 @@
             </a>
             <a href="#" class="language-option" data-lang="es">
                 <span class="flag">&#127466;&#127480;</span>
-                <span>Espanol</span>
+                <span>Español</span>
             </a>
         </div>
     </div>
@@ -63,7 +63,7 @@
             <div class="star"></div><div class="star"></div><div class="star"></div>
         </div>
         <div class="container">
-            <span class="ty-eyebrow" data-i18n="download.eyebrow">Free 14-day trial</span>
+            <span class="ty-eyebrow" data-i18n="download.eyebrow">AstroIndexer 1.0</span>
 
             <div class="ty-icon ty-icon--download" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -98,6 +98,11 @@
                     <a href="https://f005.backblazeb2.com/file/astroindexer-releases/AstroIndexer-Linux-latest.tar.gz" class="btn-secondary">Linux (.tar.gz)</a>
                 </div>
             </div>
+
+            <p class="ty-message" style="margin-top:24px" data-i18n="download.trial">Request your free trial separately. It covers up to 10 astronomical objects for 14 days from the date we issue your license. Already have a valid license? Keep using it.</p>
+            <div class="ty-buttons">
+                <button type="button" class="btn-primary btn-large" onclick="openContactForm('Free Trial Request')" data-i18n="pricing.trial.cta">Request free trial</button>
+            </div>
         </div>
     </header>
 
@@ -105,8 +110,8 @@
     <section class="ty-section alt-bg">
         <div class="container">
             <div class="ty-section-head">
-                <h2 data-i18n="download.next.title">While it downloads, get set up</h2>
-                <p data-i18n="download.next.sub">A few minutes now saves hours later.</p>
+                <h2 data-i18n="download.next.title">Install your license</h2>
+                <p data-i18n="download.next.sub">Save the .json file attached to your license email. When AstroIndexer starts, choose “Install License...” and select the file.</p>
             </div>
 
             <div class="ty-split">
@@ -207,7 +212,7 @@
     </footer>
 
     <!-- Shared language system, then page-specific strings, then the contact modal. -->
-    <script src="js/languages.js"></script>
+    <script src="js/languages.js?v=offer-1-0"></script>
     <script>
         // Inject the download-page strings into the shared translation tables.
         // MUST run AFTER languages.js so window.translations exists, and BEFORE the
@@ -216,13 +221,14 @@
         (function () {
             if (!window.translations) return;
             window.translations.en.download = {
-                eyebrow: "Free 14-day trial",
+                eyebrow: "AstroIndexer 1.0",
                 title: "Thank you for downloading AstroIndexer",
                 starting: "Your download is starting now.",
                 didntStart: "Didn't start?",
                 clickHere: "Click here",
                 fallback: "Choose your platform to start the download:",
-                next: { title: "While it downloads, get set up", sub: "A few minutes now saves hours later." },
+                trial: "Request your free trial separately. It covers up to 10 astronomical objects for 14 days from the date we issue your license. Already have a valid license? Keep using it.",
+                next: { title: "Install your license", sub: "Save the .json file attached to your license email. When AstroIndexer starts, choose “Install License...” and select the file." },
                 video: {
                     title: "See AstroIndexer in action",
                     desc: "A short tour of how AstroIndexer scans, scores, and organizes thousands of frames — so you spend less time managing files and more time imaging."
@@ -236,13 +242,14 @@
                 help: "Need a hand getting started? Email"
             };
             window.translations.de.download = {
-                eyebrow: "Kostenlose 14-Tage-Testversion",
+                eyebrow: "AstroIndexer 1.0",
                 title: "Vielen Dank für den Download von AstroIndexer",
                 starting: "Ihr Download startet jetzt.",
                 didntStart: "Nicht gestartet?",
                 clickHere: "Hier klicken",
                 fallback: "Wählen Sie Ihre Plattform, um den Download zu starten:",
-                next: { title: "Während des Downloads: Erste Schritte", sub: "Ein paar Minuten jetzt sparen später Stunden." },
+                trial: "Fordern Sie die kostenlose Testlizenz separat an. Sie gilt ab Ausstellung 14 Tage für bis zu 10 astronomische Objekte. Eine gültige Lizenz können Sie weiterverwenden.",
+                next: { title: "Lizenz installieren", sub: "Speichern Sie die .json-Datei aus dem Anhang Ihrer Lizenz-E-Mail. Klicken Sie beim Start von AstroIndexer auf „Install License...“ und wählen Sie die Datei aus." },
                 video: {
                     title: "AstroIndexer in Aktion",
                     desc: "Eine kurze Tour, wie AstroIndexer Tausende von Aufnahmen scannt, bewertet und organisiert — damit Sie weniger Zeit mit der Dateiverwaltung und mehr Zeit mit dem Fotografieren verbringen."
@@ -255,10 +262,26 @@
                 upsell: { title: "Gefällt Ihnen die Testversion?", text: "AstroIndexer Professional kostet einmalig 89\u00a0€. Kein Abo.", cta: "Preise ansehen" },
                 help: "Brauchen Sie Hilfe beim Start? Schreiben Sie an"
             };
-            window.translations.es.download.upsell = {
-                title: "¿Te gusta la versión de prueba?",
-                text: "Compra AstroIndexer Professional en un solo pago de 89\u00a0€. Sin suscripción.",
-                cta: "Ver precios"
+            window.translations.es.download = {
+                eyebrow: "AstroIndexer 1.0",
+                title: "Gracias por descargar AstroIndexer",
+                starting: "Tu descarga está empezando.",
+                didntStart: "¿No se ha iniciado?",
+                clickHere: "Haz clic aquí",
+                fallback: "Elige tu plataforma para iniciar la descarga:",
+                trial: "Solicita la prueba gratuita por separado. Podrás analizar hasta 10 objetos astronómicos durante 14 días desde la emisión de la licencia. Si ya tienes una licencia válida, puedes seguir usándola.",
+                next: { title: "Instala tu licencia", sub: "Guarda el archivo .json adjunto al correo de tu licencia. Al iniciar AstroIndexer, elige «Install License...» y selecciona el archivo." },
+                video: {
+                    title: "AstroIndexer en acción",
+                    desc: "Descubre cómo AstroIndexer analiza, puntúa y organiza miles de tomas para que dediques más tiempo a fotografiar el cielo."
+                },
+                card: {
+                    start: { title: "Primeros pasos", desc: "Configura tu biblioteca y realiza tu primer análisis en minutos.", more: "Abrir la guía →" },
+                    faq: { title: "Preguntas frecuentes", desc: "Resuelve tus dudas sobre la configuración y las licencias.", more: "Ver preguntas frecuentes →" },
+                    news: { title: "Novedades", desc: "Consulta las novedades y correcciones de esta versión.", more: "Ver historial de cambios →" }
+                },
+                upsell: { title: "¿Te gusta la versión de prueba?", text: "Compra AstroIndexer Professional en un solo pago de 89\u00a0€. Sin suscripción.", cta: "Ver precios" },
+                help: "¿Necesitas ayuda para empezar? Escribe a"
             };
             if (window.languageManager) window.languageManager.applyTranslations();
         })();
@@ -307,6 +330,6 @@
             }, 900);
         })();
     </script>
-    <script src="js/contact-form.js"></script>
+    <script src="js/contact-form.js?v=offer-1-0"></script>
 </body>
 </html>

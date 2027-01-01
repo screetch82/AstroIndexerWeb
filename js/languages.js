@@ -22,10 +22,10 @@ const translations = {
             description: "AstroIndexer analyzes your imaging history to reveal equipment performance, seeing patterns, and what actually improves your results.",
             platforms: "Runs locally on your computer",
             cta: {
-                download: "Download Free",
+                download: "Download 1.0",
                 learnMore: "Learn More"
             },
-            priceTeaser: "Free 14-day trial · Professional €89 (one-time)"
+            priceTeaser: "Free trial · 14 days · 10 objects · Professional €89 one-time"
         },
 
         // Features Section
@@ -224,7 +224,7 @@ const translations = {
                     "Object previews synced from your indexed library"
                 ],
                 ios: "iOS — live now on the App Store",
-                android: "Android — in final Google review"
+                android: "Android — available on Google Play"
             }
         },
 
@@ -421,8 +421,7 @@ const translations = {
             linux: {
                 detail: "Archive (.tar.gz) \u00b7 Ubuntu 22.04+"
             },
-            note: "Free 14-day trial with full access. No account required.",
-            trialLicense: "Download Trial License"
+            note: "To try AstroIndexer, request a free license for 14 days and up to 10 objects. We’ll email you the license file."
         },
 
         // Imaging Insights (merged proof block)
@@ -557,17 +556,21 @@ const translations = {
         pricing: {
             title: "Pricing",
             subtitle: "Try AstroIndexer free for 14 days or buy Professional. Standard is planned.",
+            total: "Paddle shows the final total, including any applicable tax, before you pay.",
             trial: {
+                desktop: "Request a free 14-day desktop trial for up to 10 objects",
                 title: "Free Trial",
                 price: "Free",
-                duration: "14 days",
+                duration: "14 days from issue",
                 features: [
-                    "Full feature access",
+                    "License file sent by email",
                     "Up to 10 astronomical objects",
-                    "Basic support",
-                    "All analysis tools"
+                    "Unlimited images of those objects",
+                    "Quality Analysis and Imaging Intelligence",
+                    "Getting Started video lesson",
+                    "No account or credit card required"
                 ],
-                cta: "Start Free Trial"
+                cta: "Request free trial"
             },
             personal: {
                 title: "Standard",
@@ -578,7 +581,7 @@ const translations = {
                     "All core features",
                     "Equipment database",
                     "Session statistics & planning",
-                    "Multi-computer license"
+                    "Up to 3 devices for one user"
                 ],
                 cta: "Not yet available"
             },
@@ -588,12 +591,13 @@ const translations = {
                 duration: "one-time",
                 badge: "Available now",
                 features: [
-                    "Unlimited images",
+                    "Unlimited objects and images",
                     "All core features",
                     "Advanced Quality Analysis",
                     "Imaging Intelligence",
                     "Custom equipment profiles",
-                    "Multi-computer license"
+                    "Up to 3 devices for one user",
+                    "All video lessons"
                 ],
                 cta: "Buy Now"
             }
@@ -664,10 +668,10 @@ const translations = {
             description: "AstroIndexer analysiert deine Aufnahmehistorie und zeigt Equipment-Performance, Seeing-Muster und was deine Ergebnisse wirklich verbessert.",
             platforms: "L\u00e4uft lokal auf deinem Computer",
             cta: {
-                download: "Kostenlos herunterladen",
+                download: "Version 1.0 laden",
                 learnMore: "Mehr erfahren"
             },
-            priceTeaser: "14 Tage gratis testen · Professional einmalig 89\u00a0€"
+            priceTeaser: "14 Tage gratis · 10 Objekte · Professional einmalig 89\u00a0€"
         },
 
         // Features Section
@@ -866,7 +870,7 @@ const translations = {
                     "Objektvorschauen aus Ihrer indexierten Bibliothek synchronisiert"
                 ],
                 ios: "iOS — jetzt live im App Store",
-                android: "Android — in finaler Google-Prüfung"
+                android: "Android — bei Google Play erhältlich"
             }
         },
 
@@ -1063,8 +1067,7 @@ const translations = {
             linux: {
                 detail: "Archiv (.tar.gz) \u00b7 Ubuntu 22.04+"
             },
-            note: "14 Tage kostenlose Testversion mit vollem Zugang. Kein Konto erforderlich.",
-            trialLicense: "Testlizenz herunterladen"
+            note: "Fordern Sie zum Testen eine kostenlose Lizenz für 14 Tage und bis zu 10 Objekte an. Sie erhalten die Lizenzdatei per E-Mail."
         },
 
         // Imaging Insights (merged proof block)
@@ -1197,18 +1200,22 @@ const translations = {
         // Pricing Section
         pricing: {
             title: "Preise",
-            subtitle: "Testen Sie AstroIndexer 14 Tage kostenlos oder kaufen Sie Professional. Standard ist geplant.",
+            subtitle: "Testen Sie AstroIndexer 14 Tage kostenlos oder kaufen Sie Professional. Standard ist geplant und noch nicht erhältlich.",
+            total: "Paddle zeigt vor der Zahlung den Gesamtpreis einschließlich der anfallenden Steuern an.",
             trial: {
+                desktop: "Kostenlose Desktop-Testlizenz für 14 Tage und bis zu 10 Objekte anfordern",
                 title: "Kostenlose Testversion",
                 price: "Kostenlos",
-                duration: "14 Tage",
+                duration: "14 Tage ab Ausstellung",
                 features: [
-                    "Voller Funktionsumfang",
+                    "Lizenzdatei per E-Mail",
                     "Bis zu 10 astronomische Objekte",
-                    "Basis-Support",
-                    "Alle Analysetools"
+                    "Beliebig viele Bilder dieser Objekte",
+                    "Qualitätsanalyse und Bild-Intelligenz",
+                    "Einführungsvideo",
+                    "Kein Konto und keine Kreditkarte nötig"
                 ],
-                cta: "Testversion starten"
+                cta: "Testlizenz anfordern"
             },
             personal: {
                 title: "Standard",
@@ -1219,7 +1226,7 @@ const translations = {
                     "Alle Kernfunktionen",
                     "Equipment-Datenbank",
                     "Session-Statistiken & Planung",
-                    "Mehrcomputer-Lizenz"
+                    "Bis zu 3 Geräte für eine Person"
                 ],
                 cta: "Noch nicht erhältlich"
             },
@@ -1229,12 +1236,13 @@ const translations = {
                 duration: "einmalig",
                 badge: "Jetzt erhältlich",
                 features: [
-                    "Unbegrenzte Bilder",
+                    "Unbegrenzt viele Objekte und Bilder",
                     "Alle Kernfunktionen",
                     "Erweiterte Qualit\u00e4tsanalyse",
                     "Bild-Intelligenz",
                     "Benutzerdefinierte Equipment-Profile",
-                    "Mehrcomputer-Lizenz"
+                    "Bis zu 3 Geräte für eine Person",
+                    "Alle Videolektionen"
                 ],
                 cta: "Jetzt kaufen"
             }
@@ -1305,10 +1313,10 @@ const translations = {
             description: "AstroIndexer analiza tu historial de imagen para revelar rendimiento de equipo, patrones de seeing y lo que realmente mejora tus resultados.",
             platforms: "Funciona localmente en tu ordenador",
             cta: {
-                download: "Descarga Gratuita",
+                download: "Descargar 1.0",
                 learnMore: "Más Información"
             },
-            priceTeaser: "14 días gratis · Professional por 89\u00a0€ en un solo pago"
+            priceTeaser: "14 días gratis · 10 objetos · Professional 89\u00a0€ en un solo pago"
         },
 
         // Features Section
@@ -1507,7 +1515,7 @@ const translations = {
                     "Vistas previas de objetos sincronizadas desde tu biblioteca indexada"
                 ],
                 ios: "iOS — ya disponible en la App Store",
-                android: "Android — en revisión final de Google"
+                android: "Android — disponible en Google Play"
             }
         },
 
@@ -1704,8 +1712,7 @@ const translations = {
             linux: {
                 detail: "Archivo (.tar.gz) \u00b7 Ubuntu 22.04+"
             },
-            note: "Prueba gratuita de 14 días con acceso completo. Sin necesidad de cuenta.",
-            trialLicense: "Descargar Licencia de Prueba"
+            note: "Solicita una licencia gratuita para probar AstroIndexer durante 14 días con hasta 10 objetos. Recibirás el archivo de licencia por correo electrónico."
         },
 
         // Imaging Insights (merged proof block)
@@ -1838,18 +1845,22 @@ const translations = {
         // Pricing Section
         pricing: {
             title: "Precios",
-            subtitle: "Prueba AstroIndexer gratis durante 14 días o compra Professional. La edición Standard está prevista para más adelante.",
+            subtitle: "Prueba AstroIndexer gratis durante 14 días o compra Professional. La edición Standard está prevista, pero aún no está a la venta.",
+            total: "Paddle muestra el importe final con los impuestos aplicables antes del pago.",
             trial: {
+                desktop: "Solicita una prueba gratuita de la aplicación de escritorio durante 14 días para hasta 10 objetos",
                 title: "Prueba Gratuita",
                 price: "Gratis",
-                duration: "14 días",
+                duration: "14 días desde la emisión",
                 features: [
-                    "Acceso completo a todas las funciones",
+                    "Archivo de licencia por correo electrónico",
                     "Hasta 10 objetos astronómicos",
-                    "Soporte básico",
-                    "Todas las herramientas de análisis"
+                    "Imágenes ilimitadas de esos objetos",
+                    "Análisis de calidad e Inteligencia de Imagen",
+                    "Vídeo de primeros pasos",
+                    "Sin cuenta ni tarjeta de crédito"
                 ],
-                cta: "Iniciar Prueba Gratuita"
+                cta: "Solicitar prueba gratuita"
             },
             personal: {
                 title: "Standard",
@@ -1860,7 +1871,7 @@ const translations = {
                     "Todas las funciones principales",
                     "Base de datos de equipos",
                     "Estad\u00edsticas y planificaci\u00f3n",
-                    "Licencia multi-ordenador"
+                    "Hasta 3 dispositivos de un mismo usuario"
                 ],
                 cta: "Aún no disponible"
             },
@@ -1870,12 +1881,13 @@ const translations = {
                 duration: "pago \u00fanico",
                 badge: "Ya disponible",
                 features: [
-                    "Im\u00e1genes ilimitadas",
+                    "Objetos e imágenes ilimitados",
                     "Todas las funciones principales",
                     "An\u00e1lisis de calidad avanzado",
                     "Inteligencia de Imagen",
                     "Perfiles de equipo personalizados",
-                    "Licencia multi-ordenador"
+                    "Hasta 3 dispositivos de un mismo usuario",
+                    "Todas las videolecciones"
                 ],
                 cta: "Comprar Ahora"
             }

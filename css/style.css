@@ -640,10 +640,17 @@ body.on-landing .language-switcher {
 }
 
 .trial-license-link {
-    color: var(--acc);
+    color: var(--hl);
     text-decoration: underline;
     text-underline-offset: 3px;
     transition: opacity 0.2s;
+}
+
+button.trial-license-link {
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
 }
 
 .trial-license-link:hover {
@@ -663,6 +670,10 @@ body.on-landing .language-switcher {
 }
 
 .pricing-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
     background: var(--card);
     background-color: var(--card-bg-flat);
     padding: 36px;
@@ -671,6 +682,11 @@ body.on-landing .language-switcher {
     text-align: center;
     position: relative;
     transition: all 0.3s ease;
+}
+
+.pricing-card .features-list {
+    width: 100%;
+    flex: 1;
 }
 
 .pricing-card:hover {

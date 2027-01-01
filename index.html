@@ -18,7 +18,7 @@
     <title>AstroIndexer - Professional Astrophotography Management</title>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=release-1-0">
+    <link rel="stylesheet" href="css/style.css?v=offer-1-0">
     <link rel="stylesheet" href="css/language-switcher.css">
 
     <!-- Favicon -->
@@ -44,6 +44,7 @@
 
 /* chrome laid over the film */
 #heroActions{position:fixed;z-index:920;left:clamp(20px,4vw,64px);bottom:56px}
+@media (min-width:901px){#heroActions .note{max-width:37vw;text-wrap:balance}}
 #heroActions .row{display:flex;gap:12px;flex-wrap:wrap}
 #heroActions .note{margin-top:14px;font-family:var(--font-mono);font-size:11px;
   letter-spacing:.08em;color:rgba(247,243,232,.55)}
@@ -176,10 +177,10 @@ html.mm-static #heroSlot img{visibility:visible}
 
     <div id="heroActions">
       <div class="row">
-        <a href="#download" class="btn-primary btn-large">Download Free</a>
+        <a href="#download" class="btn-primary btn-large" data-i18n="hero.cta.download">Download 1.0</a>
         <a href="changelog.html#v1-0" class="btn-secondary btn-large" data-i18n="releases.cta">New in 1.0</a>
       </div>
-      <div class="note" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</div>
+      <div class="note" data-i18n="hero.priceTeaser">Free trial &middot; 14 days &middot; 10 objects &middot; Professional &euro;89 one-time</div>
     </div>
 
     <div id="heroStatement">
@@ -199,13 +200,13 @@ html.mm-static #heroSlot img{visibility:visible}
                 <p data-i18n="hero.description">AstroIndexer analyzes your imaging history to reveal equipment performance, seeing patterns, and what actually improves your results.</p>
                 <div class="hero-buttons">
                     <a href="#download" class="btn-primary btn-large">
-                        <span data-i18n="hero.cta.download">Download Free</span>
+                        <span data-i18n="hero.cta.download">Download 1.0</span>
                     </a>
                     <a href="#insights" class="btn-secondary btn-large">
                         <span data-i18n="hero.cta.learnMore">Learn More</span>
                     </a>
                 </div>
-                <p class="hero-price-teaser" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</p>
+                <p class="hero-price-teaser" data-i18n="hero.priceTeaser">Free trial &middot; 14 days &middot; 10 objects &middot; Professional &euro;89 one-time</p>
                 <p class="hero-platforms" data-i18n="hero.platforms">Runs locally on your computer</p>
 
             </div>
@@ -456,7 +457,7 @@ html.mm-static #heroSlot img{visibility:visible}
             <p class="section-subtitle" data-i18n="features.subtitle">Everything you need to organize, analyze, and understand your astronomical imaging data</p>
 
             <div class="features-grid">
-                <!-- New in 1.0 RC1 — lead the grid with the RC1 additions -->
+                <!-- AstroIndexer 1.0 highlights -->
                 <div class="feature-card">
                     <span class="tier-badge new" data-i18n="features.badge.new">New</span>
                     <div class="feature-icon">
@@ -508,7 +509,7 @@ html.mm-static #heroSlot img{visibility:visible}
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
                     </div>
                     <h3 data-i18n="features.items.mobile.title">Mobile Companion Apps</h3>
-                    <p data-i18n="features.items.mobile.description">Browse your catalogue, check per-object capture stats, and see Scan, QA and ML status from the field or the couch. iOS is live on the App Store; Android is in final review.</p>
+                    <p data-i18n="features.items.mobile.description">Browse your catalogue, check per-object capture stats, and see Scan, QA and ML status from the field or the couch. Available for iOS and Android.</p>
                 </div>
 
                 <!-- Row 1: Core workflow -->
@@ -608,13 +609,13 @@ html.mm-static #heroSlot img{visibility:visible}
         </div>
     </section>
 
-    <!-- Detailed Features Showcase (leads with the New in 1.0 RC1 additions) -->
+    <!-- Detailed Features Showcase -->
     <section id="feature-details" class="feature-details">
         <div class="container">
             <h2 class="section-title" data-i18n="details.title">See AstroIndexer in Action</h2>
             <p class="section-subtitle" data-i18n="details.subtitle">Powerful tools designed for serious astrophotographers</p>
 
-            <!-- New in 1.0 Release Candidate 1 — folded into the showcase, leading it -->
+            <!-- Preserve the original feature link for existing bookmarks. -->
             <div id="whats-new-rc1" class="rc1-group">
             <p class="rc1-eyebrow">
                 <span data-i18n="releases.highlights">AstroIndexer 1.0 highlights</span> ·
@@ -1059,7 +1060,10 @@ html.mm-static #heroSlot img{visibility:visible}
                 </div>
             </div>
 
-            <p class="download-note" data-i18n="download.note">Free 14-day trial included with download. No account required.</p>
+            <p class="download-note">
+                <span data-i18n="download.note">To try AstroIndexer, request a free license for 14 days and up to 10 objects. We’ll email you the license file.</span>
+                <button type="button" class="trial-license-link" onclick="openContactForm('Free Trial Request')" data-i18n="pricing.trial.cta">Request free trial</button>
+            </p>
         </div>
     </section>
 
@@ -1075,15 +1079,17 @@ html.mm-static #heroSlot img{visibility:visible}
                     <h3 data-i18n="pricing.trial.title">Free Trial</h3>
                     <div class="price">
                         <span class="currency" data-i18n="pricing.trial.price">Free</span>
-                        <span class="period" data-i18n="pricing.trial.duration">14 days</span>
+                        <span class="period" data-i18n="pricing.trial.duration">14 days from issue</span>
                     </div>
                     <ul class="features-list">
-                        <li data-i18n="pricing.trial.features.0">Full feature access</li>
+                        <li data-i18n="pricing.trial.features.0">License file sent by email</li>
                         <li data-i18n="pricing.trial.features.1">Up to 10 astronomical objects</li>
-                        <li data-i18n="pricing.trial.features.2">Basic support</li>
-                        <li data-i18n="pricing.trial.features.3">All analysis tools</li>
+                        <li data-i18n="pricing.trial.features.2">Unlimited images of those objects</li>
+                        <li data-i18n="pricing.trial.features.3">Quality Analysis and Imaging Intelligence</li>
+                        <li data-i18n="pricing.trial.features.4">Getting Started video lesson</li>
+                        <li data-i18n="pricing.trial.features.5">No account or credit card required</li>
                     </ul>
-                    <a href="#contact" class="btn-primary" onclick="openContactForm('Free Trial Request')" data-i18n="pricing.trial.cta">Request Free Trial</a>
+                    <button type="button" class="btn-primary" onclick="openContactForm('Free Trial Request')" data-i18n="pricing.trial.cta">Request free trial</button>
                 </div>
 
                 <!-- Standard License (planned) -->
@@ -1098,7 +1104,8 @@ html.mm-static #heroSlot img{visibility:visible}
                         <li data-i18n="pricing.personal.features.1">All core features</li>
                         <li data-i18n="pricing.personal.features.2">Equipment database</li>
                         <li data-i18n="pricing.personal.features.3">Session statistics &amp; planning</li>
-                        <li data-i18n="pricing.personal.features.4">Multi-computer license</li>                    </ul>
+                        <li data-i18n="pricing.personal.features.4">Up to 3 devices for one user</li>
+                    </ul>
                     <span class="btn-coming-soon" data-i18n="pricing.personal.cta">Not yet available</span>
                 </div>
 
@@ -1111,15 +1118,18 @@ html.mm-static #heroSlot img{visibility:visible}
                         <span class="period" data-i18n="pricing.professional.duration">one-time</span>
                     </div>
                     <ul class="features-list">
-                        <li data-i18n="pricing.professional.features.0">Unlimited images</li>
+                        <li data-i18n="pricing.professional.features.0">Unlimited objects and images</li>
                         <li data-i18n="pricing.professional.features.1">All core features</li>
                         <li data-i18n="pricing.professional.features.2">Advanced Quality Analysis</li>
                         <li data-i18n="pricing.professional.features.3">Imaging Intelligence</li>
                         <li data-i18n="pricing.professional.features.4">Custom equipment profiles</li>
-                        <li data-i18n="pricing.professional.features.5">Multi-computer license</li>                    </ul>
+                        <li data-i18n="pricing.professional.features.5">Up to 3 devices for one user</li>
+                        <li data-i18n="pricing.professional.features.6">All video lessons</li>
+                    </ul>
                     <button class="btn-primary" onclick="openPaddleCheckout()" data-i18n="pricing.professional.cta">Buy Now</button>
                 </div>
             </div>
+            <p class="pricing-note" data-i18n="pricing.total">Paddle shows the final total, including any applicable tax, before you pay.</p>
             <p class="pricing-note">
     By purchasing, you agree to our <a href="agb.html">Terms &amp; Conditions</a> and <a href="eula.html">License Agreement</a>. You consent to immediate delivery; your <a href="widerruf.html">right of withdrawal</a> expires once the download begins.
 </p>
@@ -1170,7 +1180,7 @@ html.mm-static #heroSlot img{visibility:visible}
     </footer>
 
     <!-- Scripts -->
-    <script src="js/languages.js?v=release-1-0"></script>
+    <script src="js/languages.js?v=offer-1-0"></script>
     <script>
         // Initialize smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1211,7 +1221,7 @@ html.mm-static #heroSlot img{visibility:visible}
     <script src="js/staratlas.js"></script>
 
     <!-- Contact / trial-request form: shared modal injected by js/contact-form.js -->
-    <script src="js/contact-form.js"></script>
+    <script src="js/contact-form.js?v=offer-1-0"></script>
 
     <!-- Paddle Checkout -->
     <script>

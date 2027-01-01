@@ -147,6 +147,7 @@ STYLES = r'''
 
 /* chrome laid over the film */
 #heroActions{position:fixed;z-index:920;left:clamp(20px,4vw,64px);bottom:56px}
+@media (min-width:901px){#heroActions .note{max-width:37vw;text-wrap:balance}}
 #heroActions .row{display:flex;gap:12px;flex-wrap:wrap}
 #heroActions .note{margin-top:14px;font-family:var(--font-mono);font-size:11px;
   letter-spacing:.08em;color:rgba(247,243,232,.55)}
@@ -270,10 +271,10 @@ FILM = r'''
 
     <div id="heroActions">
       <div class="row">
-        <a href="#download" class="btn-primary btn-large">Download Free</a>
+        <a href="#download" class="btn-primary btn-large" data-i18n="hero.cta.download">Download 1.0</a>
         <a href="changelog.html#v1-0" class="btn-secondary btn-large" data-i18n="releases.cta">New in 1.0</a>
       </div>
-      <div class="note" data-i18n="hero.priceTeaser">Free 14-day trial &middot; Professional &euro;89 (one-time)</div>
+      <div class="note" data-i18n="hero.priceTeaser">Free trial &middot; 14 days &middot; 10 objects &middot; Professional &euro;89 one-time</div>
     </div>
 
     <div id="heroStatement">
