@@ -151,6 +151,9 @@ STYLES = r'''
 #heroActions .row{display:flex;gap:12px;flex-wrap:wrap}
 #heroActions .note{margin-top:14px;font-family:var(--font-mono);font-size:11px;
   letter-spacing:.08em;color:rgba(247,243,232,.55)}
+#heroActions .press-link{display:inline-block;margin-top:8px;color:var(--hl);
+  font-size:14px;font-weight:500;text-underline-offset:4px}
+#heroActions .press-link:hover{color:var(--txt)}
 #heroStatement{
   position:fixed;z-index:920;right:clamp(20px,4vw,64px);bottom:56px;
   width:min(40ch,44vw);border-top:1px solid rgba(200,165,92,.55);padding-top:16px;
@@ -161,12 +164,12 @@ STYLES = r'''
   font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;
   text-transform:uppercase;color:rgba(247,243,232,.78);text-align:center;
 }
-#scrubHint span{display:block;margin-top:10px;font-size:18px;line-height:1;
+#scrubHint span[aria-hidden]{display:block;margin-top:10px;font-size:18px;line-height:1;
   color:var(--accent);animation:mm-nudge 2s ease-in-out infinite}
 /* Keep the hint below the localized price and statement on narrow desktops. */
 @media (min-width:901px) and (max-width:1150px){
   #scrubHint{bottom:12px}
-  #scrubHint span{margin-top:2px}
+  #scrubHint span[aria-hidden]{margin-top:2px}
 }
 @keyframes mm-nudge{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
 
@@ -201,7 +204,7 @@ html.lenis, html.lenis body { height: auto; }
   #mediaStage{position:relative;width:100%;height:70vh;z-index:1}
   #heroActions,#heroStatement,#scrubHint{position:relative;left:auto;right:auto;
     bottom:auto;width:auto;transform:none;margin:24px clamp(20px,4vw,64px) 0}
-  #scrubHint span{animation:none}
+  #scrubHint span[aria-hidden]{animation:none}
   .navbar{opacity:1;transform:none}
   #heroSlot img{visibility:visible}
 }
@@ -218,7 +221,7 @@ html.mm-static #heroActions,
 html.mm-static #heroStatement,
 html.mm-static #scrubHint{position:relative;left:auto;right:auto;
   bottom:auto;width:auto;transform:none;margin:24px clamp(20px,4vw,64px) 0}
-html.mm-static #scrubHint span{animation:none}
+html.mm-static #scrubHint span[aria-hidden]{animation:none}
 html.mm-static .navbar{opacity:1;transform:none}
 html.mm-static #heroSlot img{visibility:visible}
 </style>
@@ -275,14 +278,17 @@ FILM = r'''
         <a href="changelog.html#v1-0" class="btn-secondary btn-large" data-i18n="releases.cta">New in 1.0</a>
       </div>
       <div class="note" data-i18n="hero.priceTeaser">Free trial &middot; 14 days &middot; 10 objects &middot; Professional &euro;89 one-time</div>
+      <a class="press-link" href="https://scopetrader.com/astrophotography-organizer-astroindexer-nears-1.0/" hreflang="en" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="press.title">In the Press</span> &middot; ScopeTrader <span aria-hidden="true">↗</span>
+      </a>
     </div>
 
     <div id="heroStatement">
-      <p>AstroIndexer analyzes your imaging history to reveal equipment performance,
+      <p data-i18n="hero.description">AstroIndexer analyzes your imaging history to reveal equipment performance,
          seeing patterns, and what actually improves your results.</p>
     </div>
 
-    <div id="scrubHint">Scroll to continue<span>&darr;</span></div>
+    <div id="scrubHint"><span data-i18n="hero.scroll">Scroll to continue</span><span aria-hidden="true">&darr;</span></div>
     <div id="heroSpacer"></div>
 
 '''
@@ -388,7 +394,9 @@ SCRIPT = r'''
         if (!target) return;
         e.preventDefault();
         e.stopPropagation();
-        lenis.scrollTo(target, { offset: -70, duration: 1.2 });
+        // Respect the same clearance as a direct #press URL under a wrapping navbar.
+        var margin = parseFloat(getComputedStyle(target).scrollMarginTop);
+        lenis.scrollTo(target, { offset: -(margin || 70), duration: 1.2 });
       }, true);
     });
   }

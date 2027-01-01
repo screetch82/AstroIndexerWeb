@@ -47,3 +47,33 @@ test('new release and press copy can switch between all site languages', () => {
         }
     }
 });
+
+test('the opening screen and navigation expose the press coverage in German', () => {
+    const intro = homepage.split('id="heroActions"')[1].split('id="heroStatement"')[0];
+    assert.ok(intro.includes('href="' + preview + '"'));
+    assert.ok(intro.includes('data-i18n="press.title"'));
+    for (const html of [homepage, read('index.source.html')]) {
+        const nav = html.match(/<nav\b[\s\S]*?<\/nav>/)[0];
+        assert.match(nav, /href="#press" data-i18n="press.title"/);
+        assert.equal(html.match(/id="press"/g).length, 1);
+    }
+});
+
+test('a shared German press link takes priority over an old language preference', () => {
+    const window = { location: new URL('https://astroindexer.com/?lang=de#press') };
+    const localStorage = { getItem() { return 'en'; } };
+    const document = { readyState: 'loading', addEventListener() {} };
+    runInNewContext(read('js/languages.js'), { window, document, localStorage, URLSearchParams });
+    const detect = () => {
+        const state = { supportedLanguages: ['en', 'de', 'es'] };
+        window.LanguageManager.prototype.detectLanguage.call(state);
+        return state.currentLang;
+    };
+    assert.equal(detect(), 'de');
+    assert.equal(window.translations.de.press.title, 'In der Presse');
+    assert.match(window.translations.de.press.link, /ScopeTrader/);
+    window.location.search = '?lang=unknown';
+    assert.equal(detect(), 'en');
+    window.location.search = '';
+    assert.equal(detect(), 'en');
+});

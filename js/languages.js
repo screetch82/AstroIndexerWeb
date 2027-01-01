@@ -3,7 +3,7 @@ const translations = {
     en: {
         // Navigation
         nav: {
-            whatis: "What Is AstroIndexer?",
+            whatis: "Overview",
             features: "Features",
             mobile: "Mobile App",
             whatsnew: "What's New",
@@ -25,6 +25,7 @@ const translations = {
                 download: "Download 1.0",
                 learnMore: "Learn More"
             },
+            scroll: "Scroll to continue",
             priceTeaser: "Free trial · 14 days · 10 objects · Professional €89 one-time"
         },
 
@@ -649,7 +650,7 @@ const translations = {
     de: {
         // Navigation
         nav: {
-            whatis: "Was ist AstroIndexer?",
+            whatis: "Überblick",
             features: "Funktionen",
             mobile: "Mobile-App",
             whatsnew: "Neuheiten",
@@ -671,6 +672,7 @@ const translations = {
                 download: "Version 1.0 laden",
                 learnMore: "Mehr erfahren"
             },
+            scroll: "Weiter scrollen",
             priceTeaser: "14 Tage gratis · 10 Objekte · Professional einmalig 89\u00a0€"
         },
 
@@ -1294,7 +1296,7 @@ const translations = {
     es: {
         // Navigation
         nav: {
-            whatis: "¿Qué es AstroIndexer?",
+            whatis: "Resumen",
             features: "Funciones",
             mobile: "App Móvil",
             whatsnew: "Novedades",
@@ -1316,6 +1318,7 @@ const translations = {
                 download: "Descargar 1.0",
                 learnMore: "Más Información"
             },
+            scroll: "Desplázate",
             priceTeaser: "14 días gratis · 10 objetos · Professional 89\u00a0€ en un solo pago"
         },
 
@@ -1960,18 +1963,18 @@ class LanguageManager {
     }
 
     detectLanguage() {
-        // 1. Check localStorage for saved preference
-        const savedLang = localStorage.getItem('astroindexer_language');
-        if (savedLang && this.supportedLanguages.includes(savedLang)) {
-            this.currentLang = savedLang;
-            return;
-        }
-
-        // 2. Check URL parameter
+        // 1. An explicit language in a shared link wins over a previous visit.
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lang');
         if (urlLang && this.supportedLanguages.includes(urlLang)) {
             this.currentLang = urlLang;
+            return;
+        }
+
+        // 2. Use the saved preference for unlocalized links.
+        const savedLang = localStorage.getItem('astroindexer_language');
+        if (savedLang && this.supportedLanguages.includes(savedLang)) {
+            this.currentLang = savedLang;
             return;
         }
 

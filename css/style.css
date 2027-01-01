@@ -843,6 +843,30 @@ button.trial-license-link {
     }
 }
 
+/* The homepage has more links than the documentation pages. Keep the
+   language selector on screen even when translated labels need two rows. */
+.home-nav .container { max-width: 1500px; gap: 12px; }
+.home-nav .language-switcher { margin-left: 0; }
+.home-nav .nav-menu { margin-right: 0; }
+@media (min-width: 769px) {
+    .home-nav .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 clamp(10px, 5vw - 56px, 20px);
+    }
+}
+@media (min-width: 769px) and (max-width: 1399px) {
+    .home-nav .nav-menu a { font-size: 13px; }
+    .home-nav .nav-menu .btn-primary { padding: 8px 14px; }
+}
+@media (max-width: 768px) {
+    .home-nav .nav-menu { max-height: calc(100dvh - 68px); overflow-y: auto; }
+}
+@media (max-width: 360px) {
+    .home-nav .container { gap: 4px; padding: 0 10px; }
+    .home-nav .nav-brand { gap: 6px; font-size: 17px; }
+}
+
 /* ─── Mobile Menu Toggle ─────────────────── */
 .menu-toggle {
     display: none;
@@ -1535,7 +1559,7 @@ button.trial-license-link {
 .press-mention {
     max-width: 760px;
     padding-bottom: 64px;
-    scroll-margin-top: 100px;
+    scroll-margin-top: 120px;
     text-align: center;
 }
 

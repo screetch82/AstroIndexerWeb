@@ -15,7 +15,7 @@
     <title>AstroIndexer - Professional Astrophotography Management</title>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=offer-1-0">
+    <link rel="stylesheet" href="css/style.css?v=press-1-0">
     <link rel="stylesheet" href="css/language-switcher.css">
 
     <!-- Favicon -->
@@ -95,20 +95,21 @@
         </div>
     </div>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar home-nav">
         <div class="container">
             <div class="nav-brand">
                 <img src="images/logo.png" alt="AstroIndexer" class="logo">
                 <span data-i18n="hero.title">AstroIndexer</span>
             </div>
-            <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-controls="home-menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
-            <ul class="nav-menu">
-                <li><a href="#insights" data-i18n="nav.whatis">What Is AstroIndexer?</a></li>
+            <ul class="nav-menu" id="home-menu">
+                <li><a href="#insights" data-i18n="nav.whatis">Overview</a></li>
                 <li><a href="#features" data-i18n="nav.features">Features</a></li>
                 <li><a href="mobile.html" data-i18n="nav.mobile">Mobile App</a></li>
                 <li><a href="changelog.html#v1-0" data-i18n="nav.whatsnew">What's New</a></li>
+                <li><a href="#press" data-i18n="press.title">In the Press</a></li>
                 <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
                 <li><a href="docs.html" data-i18n="nav.documentation">Documentation</a></li>
                 <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
@@ -1122,7 +1123,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="js/languages.js?v=offer-1-0"></script>
+    <script src="js/languages.js?v=press-1-0"></script>
     <script>
         // Initialize smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1171,9 +1172,17 @@
 
         if (menuToggle) {
             menuToggle.addEventListener('click', () => {
-                menuToggle.classList.toggle('active');
-                navMenu.classList.toggle('active');
+                const open = navMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active', open);
+                menuToggle.setAttribute('aria-expanded', String(open));
             });
+            // Close before the scrolling handler on the link runs.
+            navMenu.addEventListener('click', (event) => {
+                if (!event.target.closest('a')) return;
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }, true);
         }
     </script>
 
